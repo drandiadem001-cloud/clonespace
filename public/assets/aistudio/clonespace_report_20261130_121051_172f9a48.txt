@@ -1,0 +1,821 @@
+CloneSpace Security & Microscopic Error Report
+Host: 1.0 (1)
+API: 31 (Android 12)
+Device: Xiaomi Redmi Note 9S
+ABIs: [arm64-v8a, armeabi-v7a, armeabi]
+ROM Fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+========================================
+
+=== HOST & SECURITY AUDIT ===
+Deep Audit Mode: ON
+Live Notifications: ON
+Master Root: false (virtual=true)
+Storage Perms: {READ_EXT=true,WRITE_EXT=true,ALL_FILES=false}
+Notifications Allowed: true | Overlay Allowed: false
+Internal Free Space: 18730 MB
+
+=== LIVE PROCESS & HOOK SNAPSHOTS ===
+main pid=27696 @12:10:45 clone=com.google.android.googlequicksearchbox heap=5/512MB native=30MB threads=19 fds=102
+  hooks={mH=false,inst=false,ams=false,atm=false,wm=false,binders=0,native=false,plt=0,rules=0}
+:p0 pid=29181 @12:09:24 clone=com.brave.browser_nightly heap=13/512MB native=14MB threads=15 fds=100
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p1 pid=28572 @12:09:09 clone=com.tensquaregames.hunting.clash.wild.hunter.deer heap=17/512MB native=77MB threads=108 fds=324
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p4 pid=27923 @12:07:54 clone=com.dts.freefireth heap=11/512MB native=133MB threads=68 fds=507
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p5 pid=29530 @12:10:50 clone=com.google.android.googlequicksearchbox heap=14/512MB native=16MB threads=40 fds=104
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+
+=== CLONED APPS HEALTH ===
+Free Fire (com.dts.freefireth) slot=:p4 running=false profile=STANDARD launch=com.dts.freefireth.FFMainActivity splits=2 root=false
+Brave - Nightly (com.brave.browser_nightly) slot=:p0 running=false profile=COMPAT launch=org.chromium.chrome.browser.ChromeTabbedActivity splits=3 root=false
+Hunting Clash (com.tensquaregames.hunting.clash.wild.hunter.deer) slot=:p1 running=false profile=STANDARD launch=com.tensquaregames.hunting.clash.wild.hunter.deer.GameActivity splits=3 root=false
+Google (com.google.android.googlequicksearchbox) slot=:p5 running=true profile=COMPAT launch=com.google.android.googlequicksearchbox.SearchActivity splits=0 root=false
+
+========================================
+
+#1 | 2026-11-30 12:10:06.109 | CRITICAL | CRASH | main | com.google.android.googlequicksearchbox (:p5) | EARLY_EXIT
+[Diagnostics] thread=main(2) heap=6/512MB activeThreads=20
+NPE NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+----------------------------------------
+
+#2 | 2026-11-30 12:10:02.703 | WARN | SYSTEM_ERR | :p5 | com.google.android.googlequicksearchbox (:p5) | SYSTEM_ERR (x2)
+[Diagnostics] thread=CloneSpace-ErrTee(5800) heap=31/512MB activeThreads=25
+[Window] 2026-11-30 12:10:02.703 -> 2026-11-30 12:10:06.033
+org.json.JSONException: No value for curtana
+  at org.json.JSONObject.get(JSONObject.java:398)
+  at org.json.JSONObject.getJSONObject(JSONObject.java:618)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgsOfDevice(MiuiMultiWindowUtils.java:1433)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgs(MiuiMultiWindowUtils.java:1427)
+  at android.util.MiuiMultiWindowUtils.<clinit>(MiuiMultiWindowUtils.java:209)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl.<init>(DecorViewMultiWinStubImpl.java:19)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider$SINGLETON.<clinit>(DecorViewMultiWinStubImpl$Provider.java:21)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:10)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:8)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:129)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:123)
+  at com.miui.base.MiuiStubUtil.getInstance(MiuiStubUtil.java:46)
+  at com.miui.base.MiuiStubUtil.getImpl(MiuiStubUtil.java:30)
+  at com.android.internal.policy.DecorViewMultiWinStub$SingletonHolder.<clinit>(DecorViewMultiWinStub.java:11)
+  at com.android.internal.policy.DecorViewMultiWinStub.newInstance(DecorViewMultiWinStub.java:16)
+  at com.android.internal.policy.DecorView.<init>(DecorView.java:335)
+  at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2380)
+  at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2760)
+  at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java:2140)
+  at android.app.Activity.dispatchEnterAnimationComplete(Activity.java:7645)
+  at android.app.ActivityThread.handleEnterAnimationComplete(ActivityThread.java:4161)
+  at android.app.ActivityThread.access$3300(ActivityThread.java:271)
+  at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2265)
+----------------------------------------
+
+#3 | 2026-11-30 12:10:05.966 | ERROR | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | NPE
+[Diagnostics] thread=main(2) heap=28/512MB activeThreads=24
+NPE NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+Cause #0: java.lang.NullPointerException | msg=Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+java.lang.NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+	at android.app.ActivityThread.installProviderAuthoritiesLocked(ActivityThread.java:7757)
+	at android.app.ActivityThread.installProvider(ActivityThread.java:7929)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7457)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:997)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#4 | 2026-11-30 12:10:01.728 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | NPE (x2)
+[Diagnostics] thread=main(2) heap=28/512MB activeThreads=24
+[Window] 2026-11-30 12:10:01.728 -> 2026-11-30 12:10:05.952
+[VirtualInstrumentation.callActivityOnCreate] com.google.android.googlequicksearchbox.SearchActivity
+Cause #0: java.lang.NullPointerException | msg=Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+java.lang.NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+	at android.app.ActivityThread.installProviderAuthoritiesLocked(ActivityThread.java:7757)
+	at android.app.ActivityThread.installProvider(ActivityThread.java:7929)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7457)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:997)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#5 | 2026-11-30 12:10:05.947 | WARN | CONTENT_PROVIDER | :p5 | com.google.android.googlequicksearchbox (:p5) | PROVIDER_ISOLATED
+[Diagnostics] caller=android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+[Target] IActivityManager.getContentProvider auth=com.google.android.gsf.gservices
+[Caller] android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{5a8f140 29530:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29530, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+Cause #0: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{5a8f140 29530:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29530, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1435}
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:332)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+
+java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{5a8f140 29530:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29530, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityManager$Stub$Proxy.getContentProvider(IActivityManager.java:6097)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:518)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy2.getContentProvider(Unknown Source)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:997)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:332)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+----------------------------------------
+
+#6 | 2026-11-30 12:10:05.945 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | ActivityManagerHook
+[Diagnostics] thread=main(2) heap=27/512MB activeThreads=24
+Isolated external ContentProvider SecurityException auth=com.google.android.gsf.gservices: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{5a8f140 29530:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29530, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+----------------------------------------
+
+#7 | 2026-11-30 12:10:00.358 | AUDIT | SECURITY_GUARD | :p5 | com.google.android.googlequicksearchbox (:p5) | CRASH_HANDLER_REHOOKED (x2)
+[Diagnostics] thread=CloneSpace-SecWatch(5778) heap=16/512MB activeThreads=9
+[Window] 2026-11-30 12:10:00.358 -> 2026-11-30 12:10:05.023
+Clone SDK replaced default UncaughtExceptionHandler (com.google.android.apps.gsa.velvet.a.c); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+
+#8 | 2026-11-30 12:10:01.731 | CRITICAL | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | NPE
+[Diagnostics] thread=main(2) heap=32/512MB activeThreads=27
+[STANDARD profile failure before COMPAT retry]
+NPE NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+Cause #0: java.lang.NullPointerException | msg=Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+java.lang.NullPointerException: Attempt to read from field 'int android.content.pm.ApplicationInfo.uid' on a null object reference in method 'android.app.ActivityThread$ProviderClientRecord android.app.ActivityThread.installProviderAuthoritiesLocked(android.content.IContentProvider, android.content.ContentProvider, android.app.ContentProviderHolder)'
+	at android.app.ActivityThread.installProviderAuthoritiesLocked(ActivityThread.java:7757)
+	at android.app.ActivityThread.installProvider(ActivityThread.java:7929)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7457)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:997)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#9 | 2026-11-30 12:10:01.722 | WARN | CONTENT_PROVIDER | :p5 | com.google.android.googlequicksearchbox (:p5) | PROVIDER_ISOLATED
+[Diagnostics] caller=android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+[Target] IActivityManager.getContentProvider auth=com.google.android.gsf.gservices
+[Caller] android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{e915ba6 29439:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29439, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+Cause #0: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{e915ba6 29439:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29439, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1435}
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:332)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+
+java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{e915ba6 29439:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29439, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityManager$Stub$Proxy.getContentProvider(IActivityManager.java:6097)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:518)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy2.getContentProvider(Unknown Source)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:997)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:332)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+----------------------------------------
+
+#10 | 2026-11-30 12:10:01.716 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | ActivityManagerHook
+[Diagnostics] thread=main(2) heap=32/512MB activeThreads=26
+Isolated external ContentProvider SecurityException auth=com.google.android.gsf.gservices: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{e915ba6 29439:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=29439, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+----------------------------------------
+
+#11 | 2026-11-30 12:09:58.315 | CRITICAL | EXIT_REASON | main | com.google.android.googlequicksearchbox (:p0) | EXIT_CRASH
+[Diagnostics] exitPid=29181 status=0 importance=100
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p0 clone=com.google.android.googlequicksearchbox pid=29181 reason=CRASH(4) status=0 importance=100 ts=1796036964745 desc=crash
+----------------------------------------
+
+#12 | 2026-11-30 12:09:58.312 | WARN | RUNTIME | main | com.google.android.googlequicksearchbox (:p5) | ExitReason
+[Diagnostics] thread=main(2) heap=10/512MB activeThreads=19
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p0 clone=com.google.android.googlequicksearchbox pid=29181 reason=CRASH(4) status=0 importance=100 ts=1796036964745 desc=crash
+----------------------------------------
+
+#13 | 2026-11-30 12:09:27.675 | CRITICAL | CRASH | main | com.brave.browser_nightly (:p0) | EARLY_EXIT
+[Diagnostics] thread=main(2) heap=4/512MB activeThreads=20
+CLONE_CRASH NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+----------------------------------------
+
+#14 | 2026-11-30 12:09:24.342 | AUDIT | SECURITY_GUARD | :p0 | com.brave.browser_nightly (:p0) | CRASH_HANDLER_REHOOKED
+[Diagnostics] thread=CloneSpace-SecWatch(5779) heap=13/512MB activeThreads=15
+Clone SDK replaced default UncaughtExceptionHandler (org.chromium.components.crash.PureJavaExceptionHandler); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+
+#15 | 2026-11-30 12:09:23.128 | CRITICAL | CRASH | :p0 | com.brave.browser_nightly (:p0) | CLONE_CRASH
+[Diagnostics] thread=main(2) heap=12/512MB activeThreads=16
+FATAL UNCAUGHT EXCEPTION thread=main | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p0 CLONE=com.brave.browser_nightly MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+	at android.app.ActivityThread.reportSizeConfigurations(ActivityThread.java:3962)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3942)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+	at android.app.ActivityThread.reportSizeConfigurations(ActivityThread.java:3962)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3942)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#16 | 2026-11-30 12:09:23.095 | ERROR | LIFECYCLE | :p0 | com.brave.browser_nightly (:p0) | RES
+[Diagnostics] thread=main(2) heap=11/512MB activeThreads=16
+RES NotFoundException: Resource ID #0x7f0c0047
+Cause #0: android.content.res.Resources$NotFoundException | msg=Resource ID #0x7f0c0047
+android.content.res.Resources$NotFoundException: Resource ID #0x7f0c0047
+	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:244)
+	at android.content.res.MiuiResourcesImpl.getValue(MiuiResourcesImpl.java:96)
+	at android.content.res.Resources.getInteger(Resources.java:1221)
+	at rs3.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:123)
+	at org.chromium.chrome.browser.ChromeTabbedActivity.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:20)
+	at android.app.Activity.attach(Activity.java:8039)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3718)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#17 | 2026-11-30 12:09:22.029 | WARN | LIFECYCLE | :p0 | com.brave.browser_nightly (:p0) | RES (x2)
+[Diagnostics] thread=main(2) heap=11/512MB activeThreads=14
+[Window] 2026-11-30 12:09:22.029 -> 2026-11-30 12:09:23.058
+[VirtualInstrumentation.onException] ChromeTabbedActivity
+Cause #0: android.content.res.Resources$NotFoundException | msg=Resource ID #0x7f0c0047
+android.content.res.Resources$NotFoundException: Resource ID #0x7f0c0047
+	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:244)
+	at android.content.res.MiuiResourcesImpl.getValue(MiuiResourcesImpl.java:96)
+	at android.content.res.Resources.getInteger(Resources.java:1221)
+	at rs3.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:123)
+	at org.chromium.chrome.browser.ChromeTabbedActivity.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:20)
+	at android.app.Activity.attach(Activity.java:8039)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3718)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#18 | 2026-11-30 12:09:22.212 | CRITICAL | EXIT_REASON | main | com.brave.browser_nightly (:p0) | EXIT_CRASH
+[Diagnostics] exitPid=29119 status=0 importance=100
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p0 clone=com.brave.browser_nightly pid=29119 reason=CRASH(4) status=0 importance=100 ts=1796036962098 desc=crash
+----------------------------------------
+
+#19 | 2026-11-30 12:09:22.211 | WARN | RUNTIME | main | com.brave.browser_nightly (:p0) | ExitReason
+[Diagnostics] thread=main(2) heap=5/512MB activeThreads=20
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p0 clone=com.brave.browser_nightly pid=29119 reason=CRASH(4) status=0 importance=100 ts=1796036962098 desc=crash
+----------------------------------------
+
+#20 | 2026-11-30 12:09:22.080 | CRITICAL | CRASH | :p0 | com.brave.browser_nightly (:p0) | CLONE_CRASH
+[Diagnostics] thread=main(2) heap=12/512MB activeThreads=15
+[STANDARD profile failure before COMPAT retry]
+FATAL UNCAUGHT EXCEPTION thread=main | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p0 CLONE=com.brave.browser_nightly MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+	at android.app.ActivityThread.reportSizeConfigurations(ActivityThread.java:3962)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3942)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Resources android.app.Activity.getResources()' on a null object reference
+	at android.app.ActivityThread.reportSizeConfigurations(ActivityThread.java:3962)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3942)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#21 | 2026-11-30 12:09:22.033 | CRITICAL | LIFECYCLE | :p0 | com.brave.browser_nightly (:p0) | RES
+[Diagnostics] thread=main(2) heap=11/512MB activeThreads=14
+[STANDARD profile failure before COMPAT retry]
+RES NotFoundException: Resource ID #0x7f0c0047
+Cause #0: android.content.res.Resources$NotFoundException | msg=Resource ID #0x7f0c0047
+android.content.res.Resources$NotFoundException: Resource ID #0x7f0c0047
+	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:244)
+	at android.content.res.MiuiResourcesImpl.getValue(MiuiResourcesImpl.java:96)
+	at android.content.res.Resources.getInteger(Resources.java:1221)
+	at rs3.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:123)
+	at org.chromium.chrome.browser.ChromeTabbedActivity.attachBaseContext(chromium-ChromePublic.aab-canary-430204304:20)
+	at android.app.Activity.attach(Activity.java:8039)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3718)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#22 | 2026-11-30 12:08:51.807 | WARN | BINDER_IPC | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SYS_BINDER_ISOLATED (x3)
+[Diagnostics] caller=android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+[Window] 2026-11-30 12:08:51.807 -> 2026-11-30 12:09:15.691
+[Target] jobscheduler.schedule
+[Caller] android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+IllegalArgumentException: uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+Cause #0: java.lang.IllegalArgumentException | msg=uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.enforceValidJobRequest(JobSchedulerService.java:2705)
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.schedule(JobSchedulerService.java:2765)
+	at android.app.job.IJobScheduler$Stub.onTransact(IJobScheduler.java:155)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+
+java.lang.IllegalArgumentException: uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2430)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.job.IJobScheduler$Stub$Proxy.schedule(IJobScheduler.java:312)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:374)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy12.schedule(Unknown Source)
+	at android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+	at com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoScheduler.schedule(JobInfoScheduler.java:145)
+	at com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoScheduler.schedule(JobInfoScheduler.java:94)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler.lambda$schedule$0$com-google-android-datatransport-runtime-scheduling-DefaultScheduler(DefaultScheduler.java:84)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda1.execute(D8$$SyntheticClass:0)
+	at com.google.android.datatransport.runtime.scheduling.persistence.SQLiteEventStore.runCriticalSection(SQLiteEventStore.java:768)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler.lambda$schedule$1$com-google-android-datatransport-runtime-scheduling-DefaultScheduler(DefaultScheduler.java:81)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at com.google.android.datatransport.runtime.SafeLoggingExecutor$SafeLoggingRunnable.run(SafeLoggingExecutor.java:47)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.enforceValidJobRequest(JobSchedulerService.java:2705)
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.schedule(JobSchedulerService.java:2765)
+	at android.app.job.IJobScheduler$Stub.onTransact(IJobScheduler.java:155)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+----------------------------------------
+
+#23 | 2026-11-30 12:08:51.806 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x6)
+[Diagnostics] thread=main(2) heap=8/512MB activeThreads=108
+[Window] 2026-11-30 12:08:51.806 -> 2026-11-30 12:09:15.666
+Isolated jobscheduler.schedule IllegalArgumentException: uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+----------------------------------------
+
+#24 | 2026-11-30 12:08:52.309 | WARN | BINDER_IPC | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SYS_BINDER_ISOLATED (x3)
+[Diagnostics] caller=android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+[Window] 2026-11-30 12:08:52.309 -> 2026-11-30 12:08:53.619
+[Target] jobscheduler.schedule
+[Caller] android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+IllegalArgumentException: uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+Cause #0: java.lang.IllegalArgumentException | msg=uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+java.lang.IllegalArgumentException: uid 11435 cannot schedule job in com.tensquaregames.hunting.clash.wild.hunter.deer
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2430)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.job.IJobScheduler$Stub$Proxy.schedule(IJobScheduler.java:312)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:374)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy12.schedule(Unknown Source)
+	at android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+	at com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoScheduler.schedule(JobInfoScheduler.java:145)
+	at com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoScheduler.schedule(JobInfoScheduler.java:94)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler.lambda$schedule$0$com-google-android-datatransport-runtime-scheduling-DefaultScheduler(DefaultScheduler.java:84)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda1.execute(D8$$SyntheticClass:0)
+	at com.google.android.datatransport.runtime.scheduling.persistence.SQLiteEventStore.runCriticalSection(SQLiteEventStore.java:768)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler.lambda$schedule$1$com-google-android-datatransport-runtime-scheduling-DefaultScheduler(DefaultScheduler.java:81)
+	at com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at com.google.android.datatransport.runtime.SafeLoggingExecutor$SafeLoggingRunnable.run(SafeLoggingExecutor.java:47)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#25 | 2026-11-30 12:08:30.650 | WARN | NATIVE | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | NATIVE_IO
+[Diagnostics] thread=CloneSpace-SecWatch(5779) heap=49/512MB activeThreads=75
+Native open failed errno=13 path=/data/misc/profiles/cur/0/com.tensquaregames.hunting.clash.wild.hunter.deer/primary.prof
+----------------------------------------
+
+#26 | 2026-11-30 12:08:25.161 | AUDIT | SECURITY_GUARD | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | CRASH_HANDLER_REHOOKED
+[Diagnostics] thread=CloneSpace-SecWatch(5779) heap=45/512MB activeThreads=54
+Clone SDK replaced default UncaughtExceptionHandler (com.unity3d.player.a.Q); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+
+#27 | 2026-11-30 12:08:23.776 | WARN | SYSTEM_ERR | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SYSTEM_ERR
+[Diagnostics] thread=CloneSpace-ErrTee(5821) heap=43/512MB activeThreads=40
+org.json.JSONException: No value for curtana
+  at org.json.JSONObject.get(JSONObject.java:398)
+  at org.json.JSONObject.getJSONObject(JSONObject.java:618)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgsOfDevice(MiuiMultiWindowUtils.java:1433)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgs(MiuiMultiWindowUtils.java:1427)
+  at android.util.MiuiMultiWindowUtils.<clinit>(MiuiMultiWindowUtils.java:209)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl.<init>(DecorViewMultiWinStubImpl.java:19)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider$SINGLETON.<clinit>(DecorViewMultiWinStubImpl$Provider.java:21)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:10)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:8)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:129)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:123)
+  at com.miui.base.MiuiStubUtil.getInstance(MiuiStubUtil.java:46)
+  at com.miui.base.MiuiStubUtil.getImpl(MiuiStubUtil.java:30)
+  at com.android.internal.policy.DecorViewMultiWinStub$SingletonHolder.<clinit>(DecorViewMultiWinStub.java:11)
+  at com.android.internal.policy.DecorViewMultiWinStub.newInstance(DecorViewMultiWinStub.java:16)
+  at com.android.internal.policy.DecorView.<init>(DecorView.java:335)
+  at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2380)
+  at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2760)
+  at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java:2140)
+  at com.unity3d.player.f1.a(SourceFile:66)
+  at com.unity3d.player.UnityPlayer.applyWindowUIChangesOnUiThread(SourceFile:1706)
+  at com.unity3d.player.UnityPlayer.-$$Nest$mapplyWindowUIChangesOnUiThread(SourceFile:0)
+  at com.unity3d.player.b0.run(SourceFile:1717)
+----------------------------------------
+
+#28 | 2026-11-30 12:07:52.574 | WARN | ACCOUNT_AUDIT | :p4 | com.dts.freefireth (:p4) | ACCOUNTS_DENIED
+[Diagnostics] caller=android.accounts.AccountManager.getAccountsByTypeAsUser(AccountManager.java:839)
+[Target] IAccountManager.getAccountsAsUser
+[Caller] android.accounts.AccountManager.getAccountsByTypeAsUser(AccountManager.java:839)
+GET_ACCOUNTS permission denied for clone=com.dts.freefireth
+----------------------------------------
+
+#29 | 2026-11-30 12:07:25.226 | WARN | NATIVE | :p4 | com.dts.freefireth (:p4) | NATIVE_IO
+[Diagnostics] thread=CloneSpace-SecWatch(5779) heap=43/512MB activeThreads=69
+Native open failed errno=13 path=/data/misc/profiles/cur/0/com.dts.freefireth/primary.prof
+----------------------------------------
+
+#30 | 2026-11-30 12:07:20.617 | WARN | BINDER_IPC | :p4 | com.dts.freefireth (:p4) | SYS_BINDER_ISOLATED
+[Diagnostics] caller=android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+[Target] jobscheduler.schedule
+[Caller] android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+IllegalArgumentException: uid 11435 cannot schedule job in com.dts.freefireth
+Cause #0: java.lang.IllegalArgumentException | msg=uid 11435 cannot schedule job in com.dts.freefireth
+java.lang.IllegalArgumentException: uid 11435 cannot schedule job in com.dts.freefireth
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2430)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.job.IJobScheduler$Stub$Proxy.schedule(IJobScheduler.java:312)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:374)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy12.schedule(Unknown Source)
+	at android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+	at i3.d.b(SourceFile:169)
+	at i3.d.a(SourceFile:2)
+	at h3.c.b(SourceFile:9)
+	at h3.b.i(SourceFile:1)
+	at j3.M.d(SourceFile:6)
+	at h3.c.c(SourceFile:57)
+	at h3.a.run(SourceFile:1)
+	at b3.n$a.run(SourceFile:2)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#31 | 2026-11-30 12:07:17.359 | WARN | RUNTIME | :p4 | com.dts.freefireth (:p4) | SystemBinderHook (x3)
+[Diagnostics] thread=pool-15-thread-1(5792) heap=36/512MB activeThreads=56
+[Window] 2026-11-30 12:07:17.359 -> 2026-11-30 12:07:20.614
+Isolated jobscheduler.schedule IllegalArgumentException: uid 11435 cannot schedule job in com.dts.freefireth
+----------------------------------------
+
+#32 | 2026-11-30 12:07:17.383 | WARN | BINDER_IPC | :p4 | com.dts.freefireth (:p4) | SYS_BINDER_ISOLATED (x2)
+[Diagnostics] caller=android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+[Window] 2026-11-30 12:07:17.383 -> 2026-11-30 12:07:18.586
+[Target] jobscheduler.schedule
+[Caller] android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+IllegalArgumentException: uid 11435 cannot schedule job in com.dts.freefireth
+Cause #0: java.lang.IllegalArgumentException | msg=uid 11435 cannot schedule job in com.dts.freefireth
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.enforceValidJobRequest(JobSchedulerService.java:2705)
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.schedule(JobSchedulerService.java:2765)
+	at android.app.job.IJobScheduler$Stub.onTransact(IJobScheduler.java:155)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+
+java.lang.IllegalArgumentException: uid 11435 cannot schedule job in com.dts.freefireth
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2430)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.job.IJobScheduler$Stub$Proxy.schedule(IJobScheduler.java:312)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:374)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy12.schedule(Unknown Source)
+	at android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)
+	at i3.d.b(SourceFile:169)
+	at i3.d.a(SourceFile:2)
+	at i3.v.a(SourceFile:26)
+	at i3.u.i(SourceFile:1)
+	at j3.M.d(SourceFile:6)
+	at i3.v.b(SourceFile:6)
+	at i3.t.run(SourceFile:1)
+	at b3.n$a.run(SourceFile:2)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.enforceValidJobRequest(JobSchedulerService.java:2705)
+	at com.android.server.job.JobSchedulerService$JobSchedulerStub.schedule(JobSchedulerService.java:2765)
+	at android.app.job.IJobScheduler$Stub.onTransact(IJobScheduler.java:155)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+----------------------------------------
+
+#33 | 2026-11-30 12:07:18.002 | WARN | SYSTEM_ERR | :p4 | com.dts.freefireth (:p4) | SYSTEM_ERR
+[Diagnostics] thread=CloneSpace-ErrTee(5833) heap=26/512MB activeThreads=53
+org.json.JSONException: No value for curtana
+  at org.json.JSONObject.get(JSONObject.java:398)
+  at org.json.JSONObject.getJSONObject(JSONObject.java:618)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgsOfDevice(MiuiMultiWindowUtils.java:1433)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgs(MiuiMultiWindowUtils.java:1427)
+  at android.util.MiuiMultiWindowUtils.<clinit>(MiuiMultiWindowUtils.java:209)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl.<init>(DecorViewMultiWinStubImpl.java:19)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider$SINGLETON.<clinit>(DecorViewMultiWinStubImpl$Provider.java:21)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:10)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:8)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:129)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:123)
+  at com.miui.base.MiuiStubUtil.getInstance(MiuiStubUtil.java:46)
+  at com.miui.base.MiuiStubUtil.getImpl(MiuiStubUtil.java:30)
+  at com.android.internal.policy.DecorViewMultiWinStub$SingletonHolder.<clinit>(DecorViewMultiWinStub.java:11)
+  at com.android.internal.policy.DecorViewMultiWinStub.newInstance(DecorViewMultiWinStub.java:16)
+  at com.android.internal.policy.DecorView.<init>(DecorView.java:335)
+  at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2380)
+  at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2760)
+  at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java:2140)
+  at com.unity3d.player.UnityPlayer.EarlyEnableFullScreenIfEnabled(SourceFile:38)
+  at com.unity3d.player.UnityPlayer.<init>(SourceFile:41)
+  at com.unity3d.player.UnityPlayerActivity.onCreate(SourceFile:31)
+  at com.dts.freefireth.FFMainActivity.onCreate(SourceFile:19)
+----------------------------------------
+
+#34 | 2026-11-30 12:07:17.904 | AUDIT | SECURITY_GUARD | :p4 | com.dts.freefireth (:p4) | CRASH_HANDLER_REHOOKED
+[Diagnostics] thread=CloneSpace-SecWatch(5779) heap=24/512MB activeThreads=52
+Clone SDK replaced default UncaughtExceptionHandler (com.google.firebase.crashlytics.internal.common.B); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+
+#35 | 2026-11-30 12:07:08.700 | WARN | SYSTEM_ERR | main | - | SYSTEM_ERR
+[Diagnostics] thread=CloneSpace-ErrTee(5784) heap=2/512MB activeThreads=10
+org.json.JSONException: No value for curtana
+  at org.json.JSONObject.get(JSONObject.java:398)
+  at org.json.JSONObject.getJSONObject(JSONObject.java:618)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgsOfDevice(MiuiMultiWindowUtils.java:1433)
+  at android.util.MiuiMultiWindowUtils.initFreeFormResolutionArgs(MiuiMultiWindowUtils.java:1427)
+  at android.util.MiuiMultiWindowUtils.<clinit>(MiuiMultiWindowUtils.java:209)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl.<init>(DecorViewMultiWinStubImpl.java:19)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider$SINGLETON.<clinit>(DecorViewMultiWinStubImpl$Provider.java:21)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:10)
+  at com.android.internal.policy.DecorViewMultiWinStubImpl$Provider.provideSingleton(DecorViewMultiWinStubImpl$Provider.java:8)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:129)
+  at com.miui.base.MiuiStubRegistry.get(MiuiStubRegistry.java:123)
+  at com.miui.base.MiuiStubUtil.getInstance(MiuiStubUtil.java:46)
+  at com.miui.base.MiuiStubUtil.getImpl(MiuiStubUtil.java:30)
+  at com.android.internal.policy.DecorViewMultiWinStub$SingletonHolder.<clinit>(DecorViewMultiWinStub.java:11)
+  at com.android.internal.policy.DecorViewMultiWinStub.newInstance(DecorViewMultiWinStub.java:16)
+  at com.android.internal.policy.DecorView.<init>(DecorView.java:335)
+  at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2380)
+  at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2760)
+  at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:487)
+  at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:478)
+  at android.app.Activity.setContentView(Activity.java:3618)
+  at com.example.MainActivity.buildLayout(MainActivity.java:324)
+  at com.example.MainActivity.onCreate(MainActivity.java:107)
+----------------------------------------
+

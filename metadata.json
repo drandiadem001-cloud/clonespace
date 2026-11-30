@@ -1,0 +1,6 @@
+{
+  "name": "CloneSpace",
+  "description": "Isolated Android app virtualization sandbox in pure Java",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

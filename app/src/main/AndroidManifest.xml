@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Network & Background Execution -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+
+    <!-- Package Visibility (Android 11+ Picker) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Storage & Media (Android 7-10 Legacy, Android 11+ All Files, Android 13+ Media, Android 14 Partial) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+
+    <!-- Notifications & Special System Permissions -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- Camera, Microphone, Audio -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Accounts, Contacts & Calendar -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- Phone, Call Log, SMS & Sensors -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Bluetooth (Legacy & Android 12+) -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+
+    <application
+        android:name=".CloneSpaceApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CloneSpace"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace.Launcher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".clonespace.ui.PermissionsActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.ui.CloneFilesActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.ui.GlobalSettingsActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.ui.LogActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.ui.ErrorReportActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.ui.CloneErrorActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.host"
+            android:theme="@style/Theme.CloneSpace" />
+
+        <activity
+            android:name=".clonespace.engine.CompatRelaunchActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity="${applicationId}.proxy"
+            android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+
+        <activity
+            android:name=".clonespace.perm.PermissionProxyActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.proxy"
+            android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+
+        <!-- ==================== VIRTUAL BROWSER ACTIVITIES (:p0 .. :p9) ==================== -->
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P0" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P1" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P2" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P3" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P4" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P5" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P6" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P7" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P8" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+        <activity android:name=".clonespace.browser.VirtualBrowserActivity$P9" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace" />
+
+        <!-- ==================== STUB ACTIVITIES (:p0 .. :p9) ==================== -->
+        <!-- :p0 -->
+        <activity android:name=".clonespace.stub.StubActivity$P0Standard" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0SingleTop" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0SingleTask" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0SingleInstance" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0Translucent" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P0Landscape" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0Portrait" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="standard" android:screenOrientation="portrait" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P0Fullscreen" android:process=":p0" android:taskAffinity="${applicationId}.clone.p0" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Fullscreen" />
+
+        <!-- :p1 -->
+        <activity android:name=".clonespace.stub.StubActivity$P1Standard" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P1SingleTop" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P1SingleTask" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P1SingleInstance" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P1Translucent" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P1Landscape" android:process=":p1" android:taskAffinity="${applicationId}.clone.p1" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p2 -->
+        <activity android:name=".clonespace.stub.StubActivity$P2Standard" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P2SingleTop" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P2SingleTask" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P2SingleInstance" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P2Translucent" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P2Landscape" android:process=":p2" android:taskAffinity="${applicationId}.clone.p2" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p3 -->
+        <activity android:name=".clonespace.stub.StubActivity$P3Standard" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P3SingleTop" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P3SingleTask" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P3SingleInstance" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P3Translucent" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P3Landscape" android:process=":p3" android:taskAffinity="${applicationId}.clone.p3" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p4 -->
+        <activity android:name=".clonespace.stub.StubActivity$P4Standard" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P4SingleTop" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P4SingleTask" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P4SingleInstance" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P4Translucent" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P4Landscape" android:process=":p4" android:taskAffinity="${applicationId}.clone.p4" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p5 -->
+        <activity android:name=".clonespace.stub.StubActivity$P5Standard" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P5SingleTop" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P5SingleTask" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P5SingleInstance" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P5Translucent" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P5Landscape" android:process=":p5" android:taskAffinity="${applicationId}.clone.p5" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p6 -->
+        <activity android:name=".clonespace.stub.StubActivity$P6Standard" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P6SingleTop" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P6SingleTask" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P6SingleInstance" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P6Translucent" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P6Landscape" android:process=":p6" android:taskAffinity="${applicationId}.clone.p6" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p7 -->
+        <activity android:name=".clonespace.stub.StubActivity$P7Standard" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P7SingleTop" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P7SingleTask" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P7SingleInstance" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P7Translucent" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P7Landscape" android:process=":p7" android:taskAffinity="${applicationId}.clone.p7" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p8 -->
+        <activity android:name=".clonespace.stub.StubActivity$P8Standard" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P8SingleTop" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P8SingleTask" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P8SingleInstance" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P8Translucent" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P8Landscape" android:process=":p8" android:taskAffinity="${applicationId}.clone.p8" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- :p9 -->
+        <activity android:name=".clonespace.stub.StubActivity$P9Standard" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P9SingleTop" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P9SingleTask" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="singleTask" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P9SingleInstance" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="singleInstance" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+        <activity android:name=".clonespace.stub.StubActivity$P9Translucent" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="standard" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub.Translucent" />
+        <activity android:name=".clonespace.stub.StubActivity$P9Landscape" android:process=":p9" android:taskAffinity="${applicationId}.clone.p9" android:launchMode="standard" android:screenOrientation="landscape" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" android:theme="@style/Theme.CloneSpace.Stub" />
+
+        <!-- ==================== STUB SERVICES (:p0 .. :p9) ==================== -->
+        <service android:name=".clonespace.stub.StubService$P0" android:process=":p0" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P1" android:process=":p1" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P2" android:process=":p2" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P3" android:process=":p3" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P4" android:process=":p4" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P5" android:process=":p5" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P6" android:process=":p6" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P7" android:process=":p7" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P8" android:process=":p8" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+        <service android:name=".clonespace.stub.StubService$P9" android:process=":p9" android:exported="false" android:foregroundServiceType="dataSync|location|camera|microphone|mediaPlayback|connectedDevice" />
+
+        <!-- ==================== STUB PROVIDERS (:p0 .. :p9) ==================== -->
+        <provider android:name=".clonespace.stub.StubProvider$P0" android:authorities="${applicationId}.virtual.provider.p0" android:process=":p0" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P1" android:authorities="${applicationId}.virtual.provider.p1" android:process=":p1" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P2" android:authorities="${applicationId}.virtual.provider.p2" android:process=":p2" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P3" android:authorities="${applicationId}.virtual.provider.p3" android:process=":p3" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P4" android:authorities="${applicationId}.virtual.provider.p4" android:process=":p4" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P5" android:authorities="${applicationId}.virtual.provider.p5" android:process=":p5" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P6" android:authorities="${applicationId}.virtual.provider.p6" android:process=":p6" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P7" android:authorities="${applicationId}.virtual.provider.p7" android:process=":p7" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P8" android:authorities="${applicationId}.virtual.provider.p8" android:process=":p8" android:exported="false" android:multiprocess="true" />
+        <provider android:name=".clonespace.stub.StubProvider$P9" android:authorities="${applicationId}.virtual.provider.p9" android:process=":p9" android:exported="false" android:multiprocess="true" />
+
+        <provider
+            android:name=".clonespace.stub.CloneFileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:name=".clonespace.stub.CloneDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+    </application>
+</manifest>

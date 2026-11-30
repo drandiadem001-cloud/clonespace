@@ -1,0 +1,818 @@
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -21,7 +21,6 @@
+     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+     <uses-permission android:name="android.permission.REORDER_TASKS" />
+-    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+ 
+     <!-- Package Visibility (Android 11+ Picker) -->
+--- a/app/src/main/java/com/example/clonespace/engine/ApkImporter.java
++++ b/app/src/main/java/com/example/clonespace/engine/ApkImporter.java
+@@ -24,6 +24,10 @@
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.HashSet;
++import java.util.Set;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+ 
+@@ -38,9 +42,26 @@
+  */
+ public final class ApkImporter {
+     private static final String TAG = "ApkImporter";
++    private static final Set<String> PROTECTED_PLATFORM_PACKAGES = Collections.unmodifiableSet(
++            new HashSet<>(Arrays.asList(
++                    "com.android.vending",
++                    "com.google.android.gms",
++                    "com.google.android.gsf",
++                    "com.android.documentsui",
++                    "com.google.android.documentsui",
++                    "com.android.permissioncontroller",
++                    "com.google.android.permissioncontroller",
++                    "com.android.packageinstaller",
++                    "com.google.android.packageinstaller"
++            )));
+ 
+     private ApkImporter() {}
+ 
++    /** Core OS / Play services must run as their installed system components, not as app clones. */
++    public static boolean isProtectedPlatformPackage(String packageName) {
++        return packageName != null && PROTECTED_PLATFORM_PACKAGES.contains(packageName);
++    }
++
+     public static final class ImportResult {
+         public final boolean success;
+         public final VirtualAppInfo appInfo;
+@@ -58,6 +79,10 @@
+     }
+ 
+     private static ImportResult importPackageInternal(Context context, String packageName, boolean allowRetry) {
++        if (isProtectedPlatformPackage(packageName)) {
++            return new ImportResult(false, null,
++                    "Protected Android platform component cannot be cloned: " + packageName);
++        }
+         PackageManager pm = context.getPackageManager();
+         ApplicationInfo srcApp;
+         PackageInfo srcPkg;
+@@ -345,7 +370,7 @@
+      * rewriting any existing file whose byte size already matches.
+      */
+     public static boolean reimportInPlace(Context context, VirtualAppInfo info) {
+-        if (context == null || info == null) return false;
++        if (context == null || info == null || isProtectedPlatformPackage(info.packageName)) return false;
+         PackageManager pm = context.getPackageManager();
+         try {
+             ApplicationInfo srcApp = pm.getApplicationInfo(info.packageName, PackageManager.GET_META_DATA);
+--- a/app/src/main/java/com/example/clonespace/engine/VirtualLauncher.java
++++ b/app/src/main/java/com/example/clonespace/engine/VirtualLauncher.java
+@@ -89,6 +89,10 @@
+         if (info == null) {
+             return new LaunchResult(false, "DEX_MISSING");
+         }
++        if (ApkImporter.isProtectedPlatformPackage(info.packageName)) {
++            SandboxLog.w(TAG, "Refused to launch protected platform package in virtual space: " + info.packageName);
++            return new LaunchResult(false, "PROTECTED_PLATFORM_APP: " + info.packageName);
++        }
+         long tapTimeMs = SystemClock.elapsedRealtime();
+ 
+         SandboxLog.setActiveCloneContext(info.cloneId, info.packageName, info.processSlot);
+@@ -153,7 +157,7 @@
+         if (context == null || cloneId == null || cloneId.isEmpty()) return;
+         VirtualAppRepository repo = VirtualAppRepository.getInstance(context);
+         VirtualAppInfo info = repo.getCloneById(cloneId);
+-        if (info == null) return;
++        if (info == null || ApkImporter.isProtectedPlatformPackage(info.packageName)) return;
+         info.permissionsPrompted = true;
+         repo.updateClone(info);
+ 
+@@ -189,8 +193,8 @@
+                 intentPkg,
+                 compPkg,
+                 hostContext.getPackageName(),
+-                com.example.clonespace.engine.hook.PackageManagerHook.HIDDEN_SSO_PACKAGES,
+-                false);
++                com.example.clonespace.engine.hook.PackageManagerHook.NATIVE_SSO_PACKAGES,
++                sdkIntercept);
+         if (explicit != null) {
+             return explicit;
+         }
+--- a/app/src/main/java/com/example/clonespace/engine/hook/GmsBinderProxy.java
++++ b/app/src/main/java/com/example/clonespace/engine/hook/GmsBinderProxy.java
+@@ -17,8 +17,6 @@
+ import java.lang.reflect.InvocationHandler;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Proxy;
+-import java.util.ArrayList;
+-import java.util.List;
+ import java.util.Map;
+ import java.util.WeakHashMap;
+ 
+@@ -26,11 +24,9 @@
+  * Intercepts bound Google Play Services IBinder connections inside :p0..:p9:
+  * - Wraps IGmsServiceBroker AND all other com.google.android.gms.* / com.google.firebase.*
+  *   service binders (e.g. IMeasurementService) at both bindService and IServiceConnection.
+- * - Rewrites SafeParcelable GetServiceRequest field #4 (callingPackage) and wraps IGmsCallbacks
+- *   so secondary service binders returned via onPostInitComplete / onPostInitCompleteWithConnectionInfo
+- *   are also proxied.
+- * - Rewrites SafeParcel String fields (such as AppMetadata.packageName) and direct String args
+- *   equal to clonePkg -> hostPkg across GMS service transactions.
++ * - Preserves every GMS/Firebase request Parcel unchanged. Opaque SafeParcelable/Binder payloads
++ *   must never be string-scanned or rewritten because this mutates authentication parameters.
++ * - Wraps IGmsCallbacks and returned service binders only, to retain sandbox service routing.
+  */
+ public final class GmsBinderProxy extends Binder {
+     private static final String TAG = "GmsBinderProxy";
+@@ -40,18 +36,12 @@
+     public static final int TRANSACTION_GET_SERVICE = IBinder.FIRST_CALL_TRANSACTION + 45; // 46
+     private static final int TRANSACTION_ON_POST_INIT_COMPLETE = IBinder.FIRST_CALL_TRANSACTION; // 1
+     private static final int TRANSACTION_ON_POST_INIT_WITH_CONNECTION_INFO = IBinder.FIRST_CALL_TRANSACTION + 2; // 3
+-    public static final int SAFE_PARCEL_OBJECT_MAGIC = 0x4F45;
+-    public static final int FIELD_CALLING_PACKAGE = 4;
+-    private static final int BUNDLE_MAGIC = 0x4C444E42; // 'BNDL'
+ 
+     private static final Map<IBinder, WeakReference<Object>> wrappedIServiceConnCache = new WeakHashMap<>();
+ 
+     private final IBinder remote;
+     private final String hostPkg;
+     private final String clonePkg;
+-    private volatile boolean loggedRewrite = false;
+-    private volatile boolean loggedGenericRewrite = false;
+-
+     private GmsBinderProxy(IBinder remote, String hostPkg, String clonePkg) {
+         this.remote = remote;
+         this.hostPkg = hostPkg;
+@@ -286,276 +276,48 @@
+     protected boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+         String desc = getInterfaceDescriptor();
+         if (data != null && code == TRANSACTION_GET_SERVICE && GMS_BROKER_DESCRIPTOR.equals(desc)) {
+-            Parcel rewritten = null;
++            Parcel callbackOnly = null;
+             try {
+-                rewritten = rewriteGetServiceBrokerTransaction(data, hostPkg, clonePkg);
++                callbackOnly = wrapBrokerCallbacksWithoutChangingRequest(data, hostPkg, clonePkg);
+             } catch (Throwable t) {
+-                SandboxLog.w(TAG, "GetServiceRequest rewrite warning: " + t.getMessage());
++                SandboxLog.w(TAG, "GMS callback wrapping skipped; forwarding original request: " + t.getMessage());
+             }
+-            if (rewritten != null) {
+-                if (!loggedRewrite) {
+-                    loggedRewrite = true;
+-                    SandboxLog.i(TAG, "Rewrote IGmsServiceBroker.getService callingPackage/callbacks -> " + hostPkg
+-                            + (clonePkg != null ? " (clone=" + clonePkg + ")" : ""));
+-                }
++            if (callbackOnly != null) {
+                 try {
+-                    return remote.transact(code, rewritten, reply, flags);
++                    return remote.transact(code, callbackOnly, reply, flags);
+                 } finally {
+-                    rewritten.recycle();
++                    callbackOnly.recycle();
+                 }
+             }
+-            data.setDataPosition(0);
+-        } else if (data != null && !TextUtils.isEmpty(clonePkg) && !clonePkg.equals(hostPkg)) {
+-            Parcel rewritten = null;
+-            try {
+-                rewritten = rewriteGenericGmsParcel(data, desc, hostPkg, clonePkg);
+-            } catch (Throwable t) {
+-                SandboxLog.w(TAG, "Generic GMS parcel rewrite warning (" + desc + "): " + t.getMessage());
+-            }
+-            if (rewritten != null) {
+-                if (!loggedGenericRewrite) {
+-                    loggedGenericRewrite = true;
+-                    SandboxLog.i(TAG, "Rewrote GMS binder parcel (" + desc + " code=" + code + ") "
+-                            + clonePkg + " -> " + hostPkg);
+-                }
+-                try {
+-                    return remote.transact(code, rewritten, reply, flags);
+-                } finally {
+-                    rewritten.recycle();
+-                }
+-            }
+-            data.setDataPosition(0);
+-        } else if (data != null) {
+-            data.setDataPosition(0);
+         }
+-        return remote.transact(code, data, reply, flags);
+-    }
+-
+-    private static Parcel rewriteGetServiceBrokerTransaction(Parcel data, String hostPkg, String clonePkg) {
+-        if (data == null || TextUtils.isEmpty(hostPkg)) return null;
+-        try {
++        if (data != null) {
+             data.setDataPosition(0);
+-            data.enforceInterface(GMS_BROKER_DESCRIPTOR);
+-            int cbBinderPos = data.dataPosition();
+-            IBinder callbacks = data.readStrongBinder();
+-            int afterCbPos = data.dataPosition();
+-
+-            boolean wrapCallbacks = callbacks != null && !(callbacks instanceof GmsCallbacksProxy);
+-            SafeParcelObjPatch requestPatch = null;
+-
+-            if (data.dataAvail() >= 4) {
+-                int requestPresent = data.readInt();
+-                if (requestPresent == 1 && data.dataAvail() >= 4) {
+-                    int objHeaderPos = data.dataPosition();
+-                    requestPatch = tryParseSafeParcelForBroker(data, objHeaderPos, data.dataSize(), hostPkg, clonePkg);
+-                }
+-            }
+-
+-            if (!wrapCallbacks && requestPatch == null) {
+-                return null;
+-            }
+-
+-            Parcel out = Parcel.obtain();
+-            try {
+-                int srcCursor = 0;
+-                if (wrapCallbacks) {
+-                    if (cbBinderPos > 0) {
+-                        out.appendFrom(data, 0, cbBinderPos);
+-                    }
+-                    out.writeStrongBinder(new GmsCallbacksProxy(callbacks, hostPkg, clonePkg));
+-                    srcCursor = afterCbPos;
+-                }
+-
+-                if (requestPatch != null) {
+-                    List<ParcelPatch> patches = new ArrayList<>(1);
+-                    patches.add(requestPatch);
+-                    applyPatchesFromCursor(data, out, srcCursor, patches, hostPkg);
+-                } else {
+-                    int tailLen = data.dataSize() - srcCursor;
+-                    if (tailLen > 0) {
+-                        out.appendFrom(data, srcCursor, tailLen);
+-                    }
+-                }
+-                out.setDataPosition(0);
+-                return out;
+-            } catch (Throwable t) {
+-                out.recycle();
+-                return null;
+-            }
+-        } catch (Throwable t) {
+-            return null;
+-        } finally {
+-            try {
+-                data.setDataPosition(0);
+-            } catch (Throwable ignored) {
+-            }
+         }
++        return remote.transact(code, data, reply, flags);
+     }
+ 
+     /**
+-     * Parses IGmsServiceBroker.getService(IGmsCallbacks, GetServiceRequest) Parcel and rewrites
+-     * SafeParcelable field #4 (callingPackage) to hostPkg if present and different.
+-     * Returns a fresh Parcel on rewrite, or null if untouched/unrecognized.
++     * Replaces only the callback Binder in IGmsServiceBroker.getService while appending the
++     * GetServiceRequest bytes untouched. If the parcel layout is unknown, return null and let
++     * Binder receive the original parcel.
+      */
+-    public static Parcel rewriteGetServiceRequestParcel(Parcel data, String hostPkg, String clonePkg) {
++    private static Parcel wrapBrokerCallbacksWithoutChangingRequest(
++            Parcel data, String hostPkg, String clonePkg) {
+         if (data == null || TextUtils.isEmpty(hostPkg)) return null;
+         try {
+             data.setDataPosition(0);
+             data.enforceInterface(GMS_BROKER_DESCRIPTOR);
+-            data.readStrongBinder(); // IGmsCallbacks
+-            if (data.dataAvail() < 4) return null;
+-            int requestPresent = data.readInt();
+-            if (requestPresent != 1 || data.dataAvail() < 4) return null;
+-
+-            int objHeaderPos = data.dataPosition();
+-            int objHeader = data.readInt();
+-            if (!isSafeParcelObjectHeader(objHeader)) {
+-                return null;
+-            }
+-            int objSizeField = decodeSafeParcelSizeField(objHeader);
+-            boolean objLongSize = (objSizeField == 0xFFFF);
+-            if (objLongSize && data.dataAvail() < 4) return null;
+-            int objPayloadLen = objLongSize ? data.readInt() : objSizeField;
+-            int objDataStart = data.dataPosition();
+-            int objEnd = objDataStart + objPayloadLen;
+-            if (objPayloadLen < 0 || objEnd > data.dataSize()) {
+-                return null;
+-            }
+-
+-            while (data.dataPosition() < objEnd) {
+-                int fieldHeaderPos = data.dataPosition();
+-                if (objEnd - fieldHeaderPos < 4) return null;
+-                int fHeader = data.readInt();
+-                int fieldId = decodeSafeParcelFieldId(fHeader);
+-                int fSizeField = decodeSafeParcelSizeField(fHeader);
+-                if (fSizeField == 0xFFFF && (objEnd - data.dataPosition()) < 4) return null;
+-                int fLen = (fSizeField == 0xFFFF) ? data.readInt() : fSizeField;
+-                int fieldDataStart = data.dataPosition();
+-                int fieldEnd = fieldDataStart + fLen;
+-                if (fLen < 0 || fieldEnd > objEnd) {
+-                    return null;
+-                }
+-
+-                if (fieldId == FIELD_CALLING_PACKAGE) {
+-                    String callingPkg = data.readString();
+-                    if (callingPkg == null || hostPkg.equals(callingPkg)) {
+-                        return null;
+-                    }
+-                    int hostStrLen = measureParcelStringBytes(hostPkg);
+-                    if (hostStrLen <= 0) return null;
+-
+-                    Parcel out = Parcel.obtain();
+-                    try {
+-                        if (fieldHeaderPos > 0) {
+-                            out.appendFrom(data, 0, fieldHeaderPos);
+-                        }
+-                        out.writeInt(0xFFFF0000 | FIELD_CALLING_PACKAGE);
+-                        out.writeInt(hostStrLen);
+-                        out.writeString(hostPkg);
+-
+-                        int tailLen = data.dataSize() - fieldEnd;
+-                        if (tailLen > 0) {
+-                            out.appendFrom(data, fieldEnd, tailLen);
+-                        }
+-
+-                        int delta = out.dataSize() - data.dataSize();
+-                        int newObjSize = computeUpdatedObjectSize(objPayloadLen, delta);
+-                        int finalSize = out.dataSize();
+-                        if (objLongSize) {
+-                            out.setDataPosition(objHeaderPos + 4);
+-                            out.writeInt(newObjSize);
+-                        } else {
+-                            if (newObjSize < 0 || newObjSize >= 0xFFFF) {
+-                                out.recycle();
+-                                return null;
+-                            }
+-                            out.setDataPosition(objHeaderPos);
+-                            out.writeInt(encodeSafeParcelShortHeader(SAFE_PARCEL_OBJECT_MAGIC, newObjSize));
+-                        }
+-                        out.setDataSize(finalSize);
+-                        out.setDataPosition(0);
+-                        return out;
+-                    } catch (Throwable t) {
+-                        out.recycle();
+-                        return null;
+-                    }
+-                }
+-                data.setDataPosition(fieldEnd);
+-            }
+-            return null;
+-        } catch (Throwable t) {
+-            return null;
+-        } finally {
+-            try {
+-                data.setDataPosition(0);
+-            } catch (Throwable ignored) {
+-            }
+-        }
+-    }
+-
+-    public static Parcel rewriteGenericGmsParcel(Parcel data, String desc, String hostPkg, String clonePkg) {
+-        if (data == null || TextUtils.isEmpty(hostPkg) || TextUtils.isEmpty(clonePkg) || clonePkg.equals(hostPkg)) {
+-            return null;
+-        }
+-        try {
+-            data.setDataPosition(0);
+-            if (!TextUtils.isEmpty(desc)) {
+-                data.enforceInterface(desc);
+-            }
+-            int scanStart = data.dataPosition();
+-            int dataSize = data.dataSize();
+-            if (scanStart >= dataSize) return null;
+-
+-            int expectedCloneStrBytes = measureParcelStringBytes(clonePkg);
+-            if (expectedCloneStrBytes <= 0) return null;
+-
+-            List<ParcelPatch> patches = new ArrayList<>();
+-            int pos = scanStart;
+-            while (pos <= dataSize - 8) {
+-                data.setDataPosition(pos);
+-                int word0 = data.readInt();
+-                int word1 = data.readInt();
+-
+-                // Skip over intact Bundles without touching internal binary representation
+-                if (word1 == BUNDLE_MAGIC && word0 > 0 && pos + 8L + align4(word0) <= dataSize) {
+-                    pos += 8 + align4(word0);
+-                    continue;
+-                }
+-
+-                // Check for a valid SafeParcelable object header at pos
+-                if (isSafeParcelObjectHeader(word0)) {
+-                    SafeParcelParseResult parsed = tryParseSafeParcelObject(
+-                            data, pos, dataSize, clonePkg, expectedCloneStrBytes, false, hostPkg);
+-                    if (parsed != null) {
+-                        if (parsed.patch != null) {
+-                            patches.add(parsed.patch);
+-                        }
+-                        pos = parsed.objEnd;
+-                        continue;
+-                    }
+-                }
+-
+-                // Check for a direct top-level String argument equal to clonePkg
+-                if (word0 == clonePkg.length() && pos + expectedCloneStrBytes <= dataSize) {
+-                    data.setDataPosition(pos);
+-                    String str = data.readString();
+-                    if (clonePkg.equals(str)) {
+-                        patches.add(new DirectStringPatch(pos, pos + expectedCloneStrBytes));
+-                        pos += expectedCloneStrBytes;
+-                        continue;
+-                    }
+-                }
+-
+-                pos += 4;
+-            }
+-
+-            if (patches.isEmpty()) {
+-                return null;
+-            }
++            int callbackBinderPosition = data.dataPosition();
++            IBinder callbacks = data.readStrongBinder();
++            int requestStart = data.dataPosition();
++            if (callbacks == null || callbacks instanceof GmsCallbacksProxy) return null;
+ 
+             Parcel out = Parcel.obtain();
+             try {
+-                applyPatchesFromCursor(data, out, 0, patches, hostPkg);
++                out.appendFrom(data, 0, callbackBinderPosition);
++                out.writeStrongBinder(new GmsCallbacksProxy(callbacks, hostPkg, clonePkg));
++                int remaining = data.dataSize() - requestStart;
++                if (remaining > 0) out.appendFrom(data, requestStart, remaining);
+                 out.setDataPosition(0);
+                 return out;
+             } catch (Throwable t) {
+@@ -565,242 +327,7 @@
+         } catch (Throwable t) {
+             return null;
+         } finally {
+-            try {
+-                data.setDataPosition(0);
+-            } catch (Throwable ignored) {
+-            }
+-        }
+-    }
+-
+-    private static SafeParcelObjPatch tryParseSafeParcelForBroker(
+-            Parcel data, int objHeaderPos, int limit, String hostPkg, String clonePkg) {
+-        int expectedCloneStrBytes = !TextUtils.isEmpty(clonePkg) ? measureParcelStringBytes(clonePkg) : -1;
+-        SafeParcelParseResult result = tryParseSafeParcelObject(
+-                data, objHeaderPos, limit, clonePkg, expectedCloneStrBytes, true, hostPkg);
+-        return result != null ? result.patch : null;
+-    }
+-
+-    private static SafeParcelParseResult tryParseSafeParcelObject(
+-            Parcel data,
+-            int objHeaderPos,
+-            int limit,
+-            String clonePkg,
+-            int expectedCloneStrBytes,
+-            boolean rewriteFieldCallingPackage,
+-            String hostPkg) {
+-        if (objHeaderPos < 0 || limit - objHeaderPos < 4) return null;
+-        data.setDataPosition(objHeaderPos);
+-        int objHeader = data.readInt();
+-        if (!isSafeParcelObjectHeader(objHeader)) return null;
+-
+-        int objSizeField = decodeSafeParcelSizeField(objHeader);
+-        boolean objLongSize = (objSizeField == 0xFFFF);
+-        if (objLongSize && (limit - data.dataPosition()) < 4) return null;
+-        int objPayloadLen = objLongSize ? data.readInt() : objSizeField;
+-        int objDataStart = data.dataPosition();
+-        int objEnd = objDataStart + objPayloadLen;
+-        if (objPayloadLen <= 0 || objEnd > limit) return null;
+-
+-        List<FieldPatch> fieldPatches = null;
+-        int cursor = objDataStart;
+-        while (cursor < objEnd) {
+-            if (objEnd - cursor < 4) return null;
+-            data.setDataPosition(cursor);
+-            int fHeader = data.readInt();
+-            int fieldId = decodeSafeParcelFieldId(fHeader);
+-            int fSizeField = decodeSafeParcelSizeField(fHeader);
+-            if (fSizeField == 0xFFFF && (objEnd - data.dataPosition()) < 4) return null;
+-            int fLen = (fSizeField == 0xFFFF) ? data.readInt() : fSizeField;
+-            int fieldDataStart = data.dataPosition();
+-            int fieldEnd = fieldDataStart + fLen;
+-            if (fLen < 0 || fieldEnd > objEnd) return null;
+-
+-            boolean match = false;
+-            if (rewriteFieldCallingPackage && fieldId == FIELD_CALLING_PACKAGE && fLen >= 4) {
+-                data.setDataPosition(fieldDataStart);
+-                String val = data.readString();
+-                if (val != null && !hostPkg.equals(val)) {
+-                    match = true;
+-                }
+-            } else if (expectedCloneStrBytes > 0 && fLen == expectedCloneStrBytes) {
+-                data.setDataPosition(fieldDataStart);
+-                int charLen = data.readInt();
+-                if (charLen == clonePkg.length()) {
+-                    data.setDataPosition(fieldDataStart);
+-                    String val = data.readString();
+-                    if (clonePkg.equals(val)) {
+-                        match = true;
+-                    }
+-                }
+-            }
+-
+-            if (match) {
+-                if (fieldPatches == null) {
+-                    fieldPatches = new ArrayList<>(2);
+-                }
+-                fieldPatches.add(new FieldPatch(cursor, fieldEnd, fieldId));
+-            }
+-            cursor = fieldEnd;
+-        }
+-        if (cursor != objEnd) return null;
+-
+-        SafeParcelObjPatch patch = (fieldPatches != null && !fieldPatches.isEmpty())
+-                ? new SafeParcelObjPatch(objHeaderPos, objEnd, objLongSize, objPayloadLen, fieldPatches)
+-                : null;
+-        return new SafeParcelParseResult(objEnd, patch);
+-    }
+-
+-    private static void applyPatchesFromCursor(
+-            Parcel src,
+-            Parcel out,
+-            int initialCursor,
+-            List<ParcelPatch> patches,
+-            String hostPkg) {
+-        int hostStrLen = measureParcelStringBytes(hostPkg);
+-        if (hostStrLen <= 0) {
+-            throw new IllegalStateException("Invalid host string byte size");
+-        }
+-        int srcCursor = initialCursor;
+-        for (ParcelPatch p : patches) {
+-            if (p instanceof DirectStringPatch) {
+-                DirectStringPatch sp = (DirectStringPatch) p;
+-                if (sp.start > srcCursor) {
+-                    out.appendFrom(src, srcCursor, sp.start - srcCursor);
+-                }
+-                out.writeString(hostPkg);
+-                srcCursor = sp.end;
+-            } else if (p instanceof SafeParcelObjPatch) {
+-                SafeParcelObjPatch op = (SafeParcelObjPatch) p;
+-                if (op.objHeaderPos > srcCursor) {
+-                    out.appendFrom(src, srcCursor, op.objHeaderPos - srcCursor);
+-                }
+-                int outObjHeaderPos = out.dataPosition();
+-                int objDelta = 0;
+-                srcCursor = op.objHeaderPos;
+-                for (FieldPatch fp : op.fields) {
+-                    if (fp.fieldHeaderPos > srcCursor) {
+-                        out.appendFrom(src, srcCursor, fp.fieldHeaderPos - srcCursor);
+-                    }
+-                    int beforeFieldPos = out.dataPosition();
+-                    out.writeInt(0xFFFF0000 | fp.fieldId);
+-                    out.writeInt(hostStrLen);
+-                    out.writeString(hostPkg);
+-                    int writtenLen = out.dataPosition() - beforeFieldPos;
+-                    objDelta += writtenLen - (fp.fieldEnd - fp.fieldHeaderPos);
+-                    srcCursor = fp.fieldEnd;
+-                }
+-                if (op.objEnd > srcCursor) {
+-                    out.appendFrom(src, srcCursor, op.objEnd - srcCursor);
+-                    srcCursor = op.objEnd;
+-                }
+-                int newObjSize = computeUpdatedObjectSize(op.objPayloadLen, objDelta);
+-                int savedEnd = out.dataSize();
+-                if (op.objLongSize) {
+-                    out.setDataPosition(outObjHeaderPos + 4);
+-                    out.writeInt(newObjSize);
+-                } else {
+-                    if (newObjSize < 0 || newObjSize >= 0xFFFF) {
+-                        throw new IllegalStateException("SafeParcel short object size overflow: " + newObjSize);
+-                    }
+-                    out.setDataPosition(outObjHeaderPos);
+-                    out.writeInt(encodeSafeParcelShortHeader(SAFE_PARCEL_OBJECT_MAGIC, newObjSize));
+-                }
+-                out.setDataSize(savedEnd);
+-                out.setDataPosition(savedEnd);
+-            }
+-        }
+-        int tailLen = src.dataSize() - srcCursor;
+-        if (tailLen > 0) {
+-            out.appendFrom(src, srcCursor, tailLen);
+-        }
+-    }
+-
+-    private static int align4(int n) {
+-        return (n + 3) & ~3;
+-    }
+-
+-    public static int computeParcelStringByteSize(String value) {
+-        if (value == null) return 4;
+-        return 4 + align4((value.length() + 1) * 2);
+-    }
+-
+-    private static int measureParcelStringBytes(String value) {
+-        Parcel tmp = Parcel.obtain();
+-        try {
+-            tmp.writeString(value);
+-            return tmp.dataSize();
+-        } finally {
+-            tmp.recycle();
+-        }
+-    }
+-
+-    public static boolean isSafeParcelObjectHeader(int header) {
+-        return (header & 0xFFFF) == SAFE_PARCEL_OBJECT_MAGIC;
+-    }
+-
+-    public static int decodeSafeParcelFieldId(int header) {
+-        return header & 0xFFFF;
+-    }
+-
+-    public static int decodeSafeParcelSizeField(int header) {
+-        return (header >>> 16) & 0xFFFF;
+-    }
+-
+-    public static int encodeSafeParcelShortHeader(int fieldId, int payloadLen) {
+-        return ((payloadLen & 0xFFFF) << 16) | (fieldId & 0xFFFF);
+-    }
+-
+-    public static int computeUpdatedObjectSize(int oldSize, int deltaBytes) {
+-        return oldSize + deltaBytes;
+-    }
+-
+-    private interface ParcelPatch {}
+-
+-    private static final class DirectStringPatch implements ParcelPatch {
+-        final int start;
+-        final int end;
+-
+-        DirectStringPatch(int start, int end) {
+-            this.start = start;
+-            this.end = end;
+-        }
+-    }
+-
+-    private static final class FieldPatch {
+-        final int fieldHeaderPos;
+-        final int fieldEnd;
+-        final int fieldId;
+-
+-        FieldPatch(int fieldHeaderPos, int fieldEnd, int fieldId) {
+-            this.fieldHeaderPos = fieldHeaderPos;
+-            this.fieldEnd = fieldEnd;
+-            this.fieldId = fieldId;
+-        }
+-    }
+-
+-    private static final class SafeParcelObjPatch implements ParcelPatch {
+-        final int objHeaderPos;
+-        final int objEnd;
+-        final boolean objLongSize;
+-        final int objPayloadLen;
+-        final List<FieldPatch> fields;
+-
+-        SafeParcelObjPatch(int objHeaderPos, int objEnd, boolean objLongSize, int objPayloadLen, List<FieldPatch> fields) {
+-            this.objHeaderPos = objHeaderPos;
+-            this.objEnd = objEnd;
+-            this.objLongSize = objLongSize;
+-            this.objPayloadLen = objPayloadLen;
+-            this.fields = fields;
+-        }
+-    }
+-
+-    private static final class SafeParcelParseResult {
+-        final int objEnd;
+-        final SafeParcelObjPatch patch;
+-
+-        SafeParcelParseResult(int objEnd, SafeParcelObjPatch patch) {
+-            this.objEnd = objEnd;
+-            this.patch = patch;
++            try { data.setDataPosition(0); } catch (Throwable ignored) {}
+         }
+     }
+ 
+--- a/app/src/main/java/com/example/clonespace/engine/hook/PackageManagerHook.java
++++ b/app/src/main/java/com/example/clonespace/engine/hook/PackageManagerHook.java
+@@ -44,14 +44,20 @@
+  * - Ensures resolveIntent/queryIntentActivities ALWAYS return real system results for file pickers,
+  *   ACTION_CHOOSER, capture, GMS auth, external share/send, settings, and browser intents
+  *   (with fallback stripping explicit file-manager targets when empty).
+- * - Reports HIDDEN_SSO_PACKAGES (Facebook/Messenger/Twitter/X) as NOT installed and blocks
+- *   CustomTabsService discovery to force clean VirtualBrowser OAuth fallback.
++ * - Keeps real installed SSO provider packages visible to Android; when SDK interception is
++ *   enabled, their intents are not redirected into a second virtual provider clone.
++ * - Custom Tabs service binding remains intercepted by the existing virtual-browser fallback;
++ *   this fallback is not a supported Google embedded-WebView sign-in path.
+  * - Evaluates checkPermission and shouldShowRequestPermissionRationale against live clone policy.
+  */
+ public final class PackageManagerHook {
+     private static final String TAG = "PackageManagerHook";
+ 
+-    public static final Set<String> HIDDEN_SSO_PACKAGES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
++    /** Native SSO apps remain visible to PackageManager and the operating system. */
++    public static final Set<String> HIDDEN_SSO_PACKAGES = Collections.emptySet();
++
++    /** Do not route a game's SSO request into a second virtual copy of its identity provider. */
++    public static final Set<String> NATIVE_SSO_PACKAGES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+             "com.facebook.katana",
+             "com.facebook.lite",
+             "com.facebook.mlite",
+@@ -329,7 +335,8 @@
+                             list.add(cross);
+                             return wrapResolveListResult(method, list);
+                         }
+-                        if (flags.sdkIntercept && isUnclonedSsoAuthIntent(intent, info)) {
++                        if (flags.sdkIntercept && (isUnclonedSsoAuthIntent(intent, info)
++                                || ActivityManagerHook.isCustomTabsServiceIntent(intent))) {
+                             return wrapResolveListResult(method, new ArrayList<>());
+                         }
+                         if (!isExternalNonVirtualIntent(intent, info.packageName)) {
+--- a/app/src/test/java/com/example/CloneSpaceUnitTest.java
++++ b/app/src/test/java/com/example/CloneSpaceUnitTest.java
+@@ -6,6 +6,7 @@
+ import com.example.clonespace.browser.VirtualBrowserActivity;
+ import com.example.clonespace.compat.ProcessUtils;
+ import com.example.clonespace.engine.AbiDetector;
++import com.example.clonespace.engine.ApkImporter;
+ import com.example.clonespace.engine.EngineFlags;
+ import com.example.clonespace.engine.NativeEngine;
+ import com.example.clonespace.engine.ParsedApkManifest;
+@@ -73,13 +74,15 @@
+     }
+ 
+     @Test
+-    public void ssoPackagesAndPermissionGroupsAreConfigured() {
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.facebook.katana"));
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.facebook.lite"));
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.facebook.mlite"));
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.facebook.orca"));
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.twitter.android"));
+-        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.contains("com.x.android"));
++    public void ssoProvidersRemainVisibleAndPlatformServicesAreNotCloneable() {
++        assertTrue(PackageManagerHook.HIDDEN_SSO_PACKAGES.isEmpty());
++        assertTrue(PackageManagerHook.NATIVE_SSO_PACKAGES.contains("com.facebook.katana"));
++        assertTrue(PackageManagerHook.NATIVE_SSO_PACKAGES.contains("com.twitter.android"));
++        assertTrue(ApkImporter.isProtectedPlatformPackage("com.android.vending"));
++        assertTrue(ApkImporter.isProtectedPlatformPackage("com.google.android.gms"));
++        assertTrue(ApkImporter.isProtectedPlatformPackage("com.google.android.gsf"));
++        assertTrue(ApkImporter.isProtectedPlatformPackage("com.android.documentsui"));
++        assertFalse(ApkImporter.isProtectedPlatformPackage("com.dts.freefireth"));
+         assertTrue(VirtualPermissionManager.FILE_MANAGER_PACKAGES.contains("com.android.documentsui"));
+         assertTrue(VirtualPermissionManager.FILE_MANAGER_PACKAGES.contains("com.sec.android.app.myfiles"));
+         assertTrue(VirtualPermissionManager.FILE_MANAGER_PACKAGES.contains("com.coloros.filemanager"));
+@@ -272,36 +275,6 @@
+     }
+ 
+     @Test
+-    public void gmsBinderProxySafeParcelHelpersAreExact() {
+-        int objHeader = (0xFFFF << 16) | GmsBinderProxy.SAFE_PARCEL_OBJECT_MAGIC;
+-        assertTrue(GmsBinderProxy.isSafeParcelObjectHeader(objHeader));
+-        assertEquals(0xFFFF, GmsBinderProxy.decodeSafeParcelSizeField(objHeader));
+-
+-        int shortHeader = GmsBinderProxy.encodeSafeParcelShortHeader(GmsBinderProxy.FIELD_CALLING_PACKAGE, 44);
+-        assertFalse(GmsBinderProxy.isSafeParcelObjectHeader(shortHeader));
+-        assertEquals(GmsBinderProxy.FIELD_CALLING_PACKAGE, GmsBinderProxy.decodeSafeParcelFieldId(shortHeader));
+-        assertEquals(44, GmsBinderProxy.decodeSafeParcelSizeField(shortHeader));
+-
+-        assertEquals(128, GmsBinderProxy.computeUpdatedObjectSize(100, 28));
+-        assertNull(GmsBinderProxy.rewriteGetServiceRequestParcel(null, "com.host", "com.clone"));
+-        assertNull(GmsBinderProxy.rewriteGenericGmsParcel(null, GmsBinderProxy.GMS_BROKER_DESCRIPTOR, "com.host", "com.clone"));
+-        assertFalse(GmsBinderProxy.isGmsBrokerBinder(null));
+-        assertFalse(GmsBinderProxy.isGmsBinder(null));
+-        assertTrue(GmsBinderProxy.isGmsBinderDescriptor(GmsBinderProxy.GMS_BROKER_DESCRIPTOR));
+-        assertTrue(GmsBinderProxy.isGmsBinderDescriptor("com.google.android.gms.measurement.internal.IMeasurementService"));
+-        assertTrue(GmsBinderProxy.isGmsBinderDescriptor("com.google.firebase.analytics.internal.IFirebaseAnalytics"));
+-        assertFalse(GmsBinderProxy.isGmsBinderDescriptor(null));
+-        assertFalse(GmsBinderProxy.isGmsBinderDescriptor(""));
+-        assertFalse(GmsBinderProxy.isGmsBinderDescriptor("android.app.IActivityManager"));
+-        assertEquals(44, GmsBinderProxy.computeParcelStringByteSize("com.dts.freefireth"));
+-        assertEquals(68, GmsBinderProxy.computeParcelStringByteSize("com.aistudio.clonespace.vbxkrm"));
+-        assertEquals(4, GmsBinderProxy.computeParcelStringByteSize(null));
+-        assertFalse(StubRouter.isAlreadyWrappedStubIntent(null, null));
+-        assertNull(StubRouter.stripInternalStubExtras(null));
+-        assertNull(AppOpsManagerHook.rewriteAttributionSource(null, "com.clone", "com.host"));
+-    }
+-
+-    @Test
+     public void nativeEngineRedirectRulesRespectLongestPrefixAndBoundaries() {
+         VirtualAppInfo info = new VirtualAppInfo();
+         info.packageName = "com.android.vending";
+@@ -542,7 +515,7 @@
+         assertFalse(reserved.contains(concurrentSlot));
+         assertTrue(concurrentSlot >= 0 && concurrentSlot < 10);
+ 
+-        // 2. Cross-clone targeting resolves non-hidden cloned sibling, blocks self/host/hidden SSO when sdkIntercept=true
++        // 2. Cross-clone targeting resolves normal cloned siblings but never virtualizes native SSO providers.
+         VirtualAppInfo resolvedZa = VirtualAppRepository.findCrossCloneTarget(
+                 clones, "com.dts.freefireth", "ru.zdevs.zarchiver", null,
+                 "com.aistudio.clonespace.vbxkrm", PackageManagerHook.HIDDEN_SSO_PACKAGES, true);
+@@ -557,10 +530,10 @@
+                 "com.aistudio.clonespace.vbxkrm", PackageManagerHook.HIDDEN_SSO_PACKAGES, true));
+         assertNull(VirtualAppRepository.findCrossCloneTarget(
+                 clones, "com.dts.freefireth", "com.facebook.katana", null,
+-                "com.aistudio.clonespace.vbxkrm", PackageManagerHook.HIDDEN_SSO_PACKAGES, true));
++                "com.aistudio.clonespace.vbxkrm", PackageManagerHook.NATIVE_SSO_PACKAGES, true));
+         assertNotNull(VirtualAppRepository.findCrossCloneTarget(
+                 clones, "com.dts.freefireth", "com.facebook.katana", null,
+-                "com.aistudio.clonespace.vbxkrm", PackageManagerHook.HIDDEN_SSO_PACKAGES, false));
++                "com.aistudio.clonespace.vbxkrm", PackageManagerHook.NATIVE_SSO_PACKAGES, false));
+ 
+         // 3. Expanded /mnt/sdcard and Android/media rules relocate Free Fire guest files accurately
+         VirtualAppInfo ffInfo = new VirtualAppInfo();

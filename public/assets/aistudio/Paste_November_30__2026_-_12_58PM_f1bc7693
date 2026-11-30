@@ -1,0 +1,597 @@
+CloneSpace Security & Microscopic Error Report
+Host: 1.0 (1)
+API: 31 (Android 12)
+Device: Xiaomi Redmi Note 9S
+ABIs: [arm64-v8a, armeabi-v7a, armeabi]
+ROM Fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+========================================
+
+=== HOST & SECURITY AUDIT ===
+Deep Audit Mode: ON
+Live Notifications: ON
+Master Root: false (virtual=true)
+Storage Perms: {READ_EXT=true,WRITE_EXT=true,ALL_FILES=false}
+Notifications Allowed: true | Overlay Allowed: false
+Internal Free Space: 18621 MB
+
+=== LIVE PROCESS & HOOK SNAPSHOTS ===
+main pid=15043 @12:58:16 clone=com.tensquaregames.hunting.clash.wild.hunter.deer heap=20/512MB native=44MB threads=19 fds=147
+  hooks={mH=false,inst=false,ams=false,atm=false,wm=false,binders=0,native=false,plt=0,rules=0}
+:p0 pid=29181 @12:09:24 clone=com.brave.browser_nightly heap=13/512MB native=14MB threads=15 fds=100
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p1 pid=15327 @12:58:10 clone=com.tensquaregames.hunting.clash.wild.hunter.deer heap=32/512MB native=105MB threads=235 fds=431
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p4 pid=27923 @12:07:54 clone=com.dts.freefireth heap=11/512MB native=133MB threads=68 fds=507
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+:p5 pid=15221 @12:57:34 clone=com.google.android.googlequicksearchbox heap=16/512MB native=12MB threads=11 fds=85
+  hooks={mH=true,inst=true,ams=true,atm=true,wm=true,binders=22,native=true,plt=43,rules=6}
+
+=== CLONED APPS HEALTH ===
+Free Fire (com.dts.freefireth) slot=:p4 running=false profile=STANDARD launch=com.dts.freefireth.FFMainActivity splits=2 root=false
+Brave - Nightly (com.brave.browser_nightly) slot=:p0 running=false profile=COMPAT launch=org.chromium.chrome.browser.ChromeTabbedActivity splits=3 root=false
+Hunting Clash (com.tensquaregames.hunting.clash.wild.hunter.deer) slot=:p1 running=false profile=STANDARD launch=com.tensquaregames.hunting.clash.wild.hunter.deer.GameActivity splits=3 root=false
+Google (com.google.android.googlequicksearchbox) slot=:p5 running=false profile=COMPAT launch=com.google.android.googlequicksearchbox.SearchActivity splits=0 root=false
+
+========================================
+
+#1 | 2026-11-30 12:58:11.386 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook
+[Diagnostics] thread=main(2) heap=38/512MB activeThreads=236
+Suppressed expected JobScheduler isolation jobscheduler.schedule IllegalArgumentException: Tried to schedule job for non-existent component: ComponentInfo{com.aistudio.clonespace.vbxkrm/com.onesignal.core.services.SyncJobService}
+----------------------------------------
+
+#2 | 2026-11-30 12:57:42.905 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x24)
+[Diagnostics] thread=CloneSpace-SecNotify(5813) heap=30/512MB activeThreads=235
+[Window] 2026-11-30 12:57:42.905 -> 2026-11-30 12:58:08.786
+Hook warning [SystemBinderHook] method=notification.enqueueNotificationWithTag caller=android.app.NotificationManager.notifyAsUser(NotificationManager.java:677)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy11.enqueueNotificationWithTag(Unknown Source)
+	at android.app.NotificationManager.notifyAsUser(NotificationManager.java:677)
+	at android.app.NotificationManager.notify(NotificationManager.java:627)
+	at android.app.NotificationManager.notify(NotificationManager.java:603)
+	at com.example.clonespace.log.SecurityMonitor.postLiveNotificationAsync(SecurityMonitor.java:649)
+	at com.example.clonespace.log.SecurityMonitor.lambda$onErrorRecorded$3(SecurityMonitor.java:600)
+	at com.example.clonespace.log.SecurityMonitor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#3 | 2026-11-30 12:57:42.893 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x24)
+[Diagnostics] thread=CloneSpace-SecNotify(5813) heap=30/512MB activeThreads=235
+[Window] 2026-11-30 12:57:42.893 -> 2026-11-30 12:58:08.785
+Hook interception fallback on notification.enqueueNotificationWithTag: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#4 | 2026-11-30 12:57:56.971 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x6)
+[Diagnostics] thread=pool-40-thread-1(5902) heap=29/512MB activeThreads=235
+[Window] 2026-11-30 12:57:56.971 -> 2026-11-30 12:58:08.750
+Suppressed expected JobScheduler isolation jobscheduler.schedule IllegalArgumentException: Tried to schedule job for non-existent component: ComponentInfo{com.aistudio.clonespace.vbxkrm/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService}
+----------------------------------------
+
+#5 | 2026-11-30 12:57:42.805 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x7)
+[Diagnostics] thread=WM.task-4(5842) heap=28/512MB activeThreads=235
+[Window] 2026-11-30 12:57:42.805 -> 2026-11-30 12:58:08.227
+Hook warning [SystemBinderHook] method=power.acquireWakeLock caller=android.os.PowerManager$WakeLock.acquireLocked(PowerManager.java:2752)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy24.acquireWakeLock(Unknown Source)
+	at android.os.PowerManager$WakeLock.acquireLocked(PowerManager.java:2752)
+	at android.os.PowerManager$WakeLock.acquire(PowerManager.java:2718)
+	at com.google.firebase.messaging.SyncTask.run(SyncTask.java:73)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:323)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.11.0:2)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#6 | 2026-11-30 12:57:42.800 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x7)
+[Diagnostics] thread=WM.task-4(5842) heap=28/512MB activeThreads=235
+[Window] 2026-11-30 12:57:42.800 -> 2026-11-30 12:58:08.223
+Hook interception fallback on power.acquireWakeLock: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#7 | 2026-11-30 12:57:45.160 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x44)
+[Diagnostics] thread=DefaultDispatcher-worker-9(6121) heap=24/512MB activeThreads=235
+[Window] 2026-11-30 12:57:45.160 -> 2026-11-30 12:58:07.941
+Hook warning [SystemBinderHook] method=connectivity.getNetworkCapabilities caller=android.net.ConnectivityManager.getNetworkCapabilities(ConnectivityManager.java:1948)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy13.getNetworkCapabilities(Unknown Source)
+	at android.net.ConnectivityManager.getNetworkCapabilities(ConnectivityManager.java:1948)
+	at WV.m10.f(chromium-SystemWebViewGoogle6432.aab-stable-810305203:9)
+	at WV.m10.h(chromium-SystemWebViewGoogle6432.aab-stable-810305203:26)
+	at WV.gl1.l(chromium-SystemWebViewGoogle6432.aab-stable-810305203:8)
+	at WV.gl1.<init>(chromium-SystemWebViewGoogle6432.aab-stable-810305203:92)
+	at org.chromium.net.NetworkChangeNotifier.d(chromium-SystemWebViewGoogle6432.aab-stable-810305203:21)
+	at WV.wh2.run(chromium-SystemWebViewGoogle6432.aab-stable-810305203:71)
+	at WV.li2.c(chromium-SystemWebViewGoogle6432.aab-stable-810305203:13)
+	at WV.li2.b(chromium-SystemWebViewGoogle6432.aab-stable-810305203:41)
+	at WV.hi2.run(chromium-SystemWebViewGoogle6432.aab-stable-810305203:63)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#8 | 2026-11-30 12:57:45.155 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x44)
+[Diagnostics] thread=DefaultDispatcher-worker-9(6121) heap=24/512MB activeThreads=235
+[Window] 2026-11-30 12:57:45.155 -> 2026-11-30 12:58:07.939
+Hook interception fallback on connectivity.getNetworkCapabilities: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#9 | 2026-11-30 12:57:47.572 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x9)
+[Diagnostics] thread=WM.task-4(5842) heap=39/512MB activeThreads=233
+[Window] 2026-11-30 12:57:47.572 -> 2026-11-30 12:58:06.898
+Hook warning [SystemBinderHook] method=connectivity.requestNetwork caller=android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4722)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy13.requestNetwork(Unknown Source)
+	at android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4722)
+	at android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4860)
+	at android.net.ConnectivityManager.registerDefaultNetworkCallbackForUid(ConnectivityManager.java:5419)
+	at android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5387)
+	at android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5361)
+	at com.helpshift.util.network.connectivity.HSOnAndAboveNConnectivityManager.startListeningConnectivityChange(HSOnAndAboveNConnectivityManager.java:35)
+	at com.helpshift.util.network.connectivity.HSConnectivityManager.startListenNetworkStatus(HSConnectivityManager.java:68)
+	at com.helpshift.util.network.connectivity.HSConnectivityManager.registerNetworkConnectivityListener(HSConnectivityManager.java:38)
+	at com.helpshift.proactive.ProactiveInAppLifecycleTracker.registerActivityCallback(ProactiveInAppLifecycleTracker.java:132)
+	at com.helpshift.Helpshift.registerInAppNotificationLifecycleTracker(Helpshift.java:271)
+	at com.helpshift.Helpshift.lambda$install$3(Helpshift.java:236)
+	at com.helpshift.Helpshift$$ExternalSyntheticLambda11.run(D8$$SyntheticClass:0)
+	at com.helpshift.util.SafeWrappedRunnable.run(SafeWrappedRunnable.java:24)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#10 | 2026-11-30 12:57:47.571 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x9)
+[Diagnostics] thread=WM.task-4(5842) heap=39/512MB activeThreads=233
+[Window] 2026-11-30 12:57:47.571 -> 2026-11-30 12:58:06.897
+Hook interception fallback on connectivity.requestNetwork: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#11 | 2026-11-30 12:57:57.791 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x2)
+[Diagnostics] thread=WM.task-4(5842) heap=38/512MB activeThreads=233
+[Window] 2026-11-30 12:57:57.791 -> 2026-11-30 12:58:06.873
+Suppressed expected JobScheduler isolation jobscheduler.schedule IllegalArgumentException: Tried to schedule job for non-existent component: ComponentInfo{com.aistudio.clonespace.vbxkrm/androidx.work.impl.background.systemjob.SystemJobService}
+----------------------------------------
+
+#12 | 2026-11-30 12:57:45.212 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x2)
+[Diagnostics] thread=CronetInit(6128) heap=28/512MB activeThreads=230
+[Window] 2026-11-30 12:57:45.212 -> 2026-11-30 12:58:05.818
+Hook warning [SystemBinderHook] method=connectivity.getProxyForNetwork caller=android.net.ConnectivityManager.getProxyForNetwork(ConnectivityManager.java:3669)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy13.getProxyForNetwork(Unknown Source)
+	at android.net.ConnectivityManager.getProxyForNetwork(ConnectivityManager.java:3669)
+	at android.net.ConnectivityManager.getDefaultProxy(ConnectivityManager.java:3686)
+	at WV.i02.run(chromium-SystemWebViewGoogle6432.aab-stable-810305203:52)
+	at WV.h02.onReceive(chromium-SystemWebViewGoogle6432.aab-stable-810305203:40)
+	at com.example.clonespace.engine.VirtualContextWrapper$1.onReceive(VirtualContextWrapper.java:736)
+	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1694)
+	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(dex-id-24ae3c2ff027a33b26c14e7dc63ea8977be073b6-11656:2)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#13 | 2026-11-30 12:57:45.198 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x2)
+[Diagnostics] thread=CronetInit(6128) heap=28/512MB activeThreads=230
+[Window] 2026-11-30 12:57:45.198 -> 2026-11-30 12:58:05.815
+Hook interception fallback on connectivity.getProxyForNetwork: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#14 | 2026-11-30 12:57:56.322 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x3)
+[Diagnostics] thread=CronetInit(6128) heap=36/512MB activeThreads=229
+[Window] 2026-11-30 12:57:56.322 -> 2026-11-30 12:58:05.715
+Hook warning [SystemBinderHook] method=connectivity.listenForNetwork caller=android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4718)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy13.listenForNetwork(Unknown Source)
+	at android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4718)
+	at android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4860)
+	at android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4866)
+	at android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5280)
+	at android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5250)
+	at com.appsflyer.internal.AFi1qSDK.<init>(:34)
+	at com.appsflyer.internal.AFa1uSDK.registerClient(:51048)
+	at com.appsflyer.internal.AFa1uSDK.getRevenue(:1)
+	at com.appsflyer.internal.AFa1uSDK.copy(:65331)
+	at com.appsflyer.internal.AFa1uSDK.$r8$lambda$afiUCNXcbaeS-eqsPnXdGJMH2qE(:0)
+	at com.appsflyer.internal.AFa1uSDK$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#15 | 2026-11-30 12:57:56.321 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x3)
+[Diagnostics] thread=CronetInit(6128) heap=36/512MB activeThreads=229
+[Window] 2026-11-30 12:57:56.321 -> 2026-11-30 12:58:05.711
+Hook interception fallback on connectivity.listenForNetwork: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#16 | 2026-11-30 12:58:00.940 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x2)
+[Diagnostics] thread=TIM-mk(5991) heap=101/512MB activeThreads=160
+[Window] 2026-11-30 12:58:00.940 -> 2026-11-30 12:58:02.723
+Hook warning [SystemBinderHook] method=storagestats.getFreeBytes caller=android.app.usage.StorageStatsManager.getFreeBytes(StorageStatsManager.java:146)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy21.getFreeBytes(Unknown Source)
+	at android.app.usage.StorageStatsManager.getFreeBytes(StorageStatsManager.java:146)
+	at com.inmobi.media.Y5.J(SourceFile:11)
+	at com.inmobi.media.Y5$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#17 | 2026-11-30 12:58:00.935 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x2)
+[Diagnostics] thread=TIM-mk(5991) heap=100/512MB activeThreads=160
+[Window] 2026-11-30 12:58:00.935 -> 2026-11-30 12:58:02.720
+Hook interception fallback on storagestats.getFreeBytes: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#18 | 2026-11-30 12:58:02.360 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN (x2)
+[Diagnostics] thread=TIM-mk(5991) heap=99/512MB activeThreads=160
+[Window] 2026-11-30 12:58:02.360 -> 2026-11-30 12:58:02.710
+Hook warning [SystemBinderHook] method=storagestats.getTotalBytes caller=android.app.usage.StorageStatsManager.getTotalBytes(StorageStatsManager.java:114)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy21.getTotalBytes(Unknown Source)
+	at android.app.usage.StorageStatsManager.getTotalBytes(StorageStatsManager.java:114)
+	at com.inmobi.media.Y5.P(SourceFile:11)
+	at com.inmobi.media.Y5$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#19 | 2026-11-30 12:58:02.357 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook (x2)
+[Diagnostics] thread=TIM-mk(5991) heap=99/512MB activeThreads=160
+[Window] 2026-11-30 12:58:02.357 -> 2026-11-30 12:58:02.706
+Hook interception fallback on storagestats.getTotalBytes: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#20 | 2026-11-30 12:57:45.146 | WARN | HOOK_AUDIT | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | HOOK_WARN
+[Diagnostics] thread=ThreadPoolForeg(5856) heap=49/512MB activeThreads=57
+Hook warning [SystemBinderHook] method=mount.getCacheQuotaBytes caller=android.os.storage.StorageManager.getCacheQuotaBytes(StorageManager.java:2090)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy30.getCacheQuotaBytes(Unknown Source)
+	at android.os.storage.StorageManager.getCacheQuotaBytes(StorageManager.java:2090)
+	at org.chromium.base.PathUtils.getCacheQuotaBytes(chromium-SystemWebViewGoogle6432.aab-stable-810305203:25)
+----------------------------------------
+
+#21 | 2026-11-30 12:57:45.143 | WARN | RUNTIME | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | SystemBinderHook
+[Diagnostics] thread=ThreadPoolForeg(5856) heap=49/512MB activeThreads=56
+Hook interception fallback on mount.getCacheQuotaBytes: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#22 | 2026-11-30 12:57:44.946 | AUDIT | SECURITY_GUARD | :p1 | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | CRASH_HANDLER_REHOOKED
+[Diagnostics] thread=CloneSpace-SecWatch(5792) heap=48/512MB activeThreads=52
+Clone SDK replaced default UncaughtExceptionHandler (com.unity3d.player.a.Q); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+
+#23 | 2026-11-30 12:57:41.105 | CRITICAL | EXIT_REASON | main | com.tensquaregames.hunting.clash.wild.hunter.deer (:p5) | EXIT_CRASH
+[Diagnostics] exitPid=15221 status=0 importance=100
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p5 clone=com.tensquaregames.hunting.clash.wild.hunter.deer pid=15221 reason=CRASH(4) status=0 importance=100 ts=1796039856321 desc=crash
+----------------------------------------
+
+#24 | 2026-11-30 12:57:41.104 | WARN | RUNTIME | main | com.tensquaregames.hunting.clash.wild.hunter.deer (:p1) | ExitReason
+[Diagnostics] thread=main(2) heap=39/512MB activeThreads=18
+Process exit (new): proc=com.aistudio.clonespace.vbxkrm:p5 clone=com.tensquaregames.hunting.clash.wild.hunter.deer pid=15221 reason=CRASH(4) status=0 importance=100 ts=1796039856321 desc=crash
+----------------------------------------
+
+#25 | 2026-11-30 12:57:39.185 | CRITICAL | CRASH | main | com.google.android.googlequicksearchbox (:p5) | EARLY_EXIT
+[Diagnostics] thread=main(2) heap=39/512MB activeThreads=20
+CLONE_CRASH SecurityException: Caller isn't signed with recognized keys!
+----------------------------------------
+
+#26 | 2026-11-30 12:57:34.290 | WARN | HOOK_AUDIT | :p5 | com.google.android.googlequicksearchbox (:p5) | HOOK_WARN (x3)
+[Diagnostics] thread=CloneSpace-SecNotify(5801) heap=40/512MB activeThreads=43
+[Window] 2026-11-30 12:57:34.290 -> 2026-11-30 12:57:36.261
+Hook warning [SystemBinderHook] method=notification.enqueueNotificationWithTag caller=android.app.NotificationManager.notifyAsUser(NotificationManager.java:677)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy11.enqueueNotificationWithTag(Unknown Source)
+	at android.app.NotificationManager.notifyAsUser(NotificationManager.java:677)
+	at android.app.NotificationManager.notify(NotificationManager.java:627)
+	at android.app.NotificationManager.notify(NotificationManager.java:603)
+	at com.example.clonespace.log.SecurityMonitor.postLiveNotificationAsync(SecurityMonitor.java:649)
+	at com.example.clonespace.log.SecurityMonitor.lambda$onErrorRecorded$3(SecurityMonitor.java:600)
+	at com.example.clonespace.log.SecurityMonitor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#27 | 2026-11-30 12:57:34.287 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | SystemBinderHook (x3)
+[Diagnostics] thread=CloneSpace-SecNotify(5801) heap=40/512MB activeThreads=43
+[Window] 2026-11-30 12:57:34.287 -> 2026-11-30 12:57:36.257
+Hook interception fallback on notification.enqueueNotificationWithTag: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#28 | 2026-11-30 12:57:36.212 | CRITICAL | CRASH | :p5 | com.google.android.googlequicksearchbox (:p5) | CLONE_CRASH
+[Diagnostics] thread=BG Thread #2(5819) heap=39/512MB activeThreads=41
+FATAL UNCAUGHT EXCEPTION thread=BG Thread #2 | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p5 CLONE=com.google.android.googlequicksearchbox MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.SecurityException | msg=Caller isn't signed with recognized keys!
+  Suppressed: com.google.android.apps.gsa.shared.util.c.a.cg | msg=Unchecked exception happened while running task: ae[AssistantEligibilityWriter#log]
+java.lang.SecurityException: Caller isn't signed with recognized keys!
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at com.google.android.a.a.gU(PG:3)
+	at com.google.android.gms.auth.g.a(PG:7)
+	at com.google.android.gms.auth.m.f(PG:11)
+	at com.google.android.gms.auth.f.c(PG:13)
+	at com.google.android.gms.auth.n.c(PG:1)
+	at com.google.apps.tiktok.account.data.a.m.a(PG:5)
+	at com.google.apps.tiktok.tracing.ek.a(PG:2)
+	at com.google.common.util.concurrent.dz.a(PG:1)
+	at com.google.common.util.concurrent.cw.run(PG:4)
+	at com.google.common.util.concurrent.eb.run(PG:1)
+	at com.google.android.libraries.i.af.run(PG:1)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at com.google.android.libraries.i.j.run(PG:2)
+	at com.google.android.libraries.i.q.run(PG:4)
+	at java.lang.Thread.run(Thread.java:1571)
+	Suppressed: com.google.android.apps.gsa.shared.util.c.a.cg: Unchecked exception happened while running task: ae[AssistantEligibilityWriter#log]
+		at com.google.android.apps.gsa.shared.util.c.a.ch.run(PG:6)
+		at com.google.android.libraries.i.af.run(PG:1)
+		at com.google.android.libraries.i.an.run(PG:23)
+		at com.google.android.libraries.i.l.run(PG:2)
+		at com.google.android.libraries.i.q.run(PG:4)
+		at java.lang.Thread.run(Thread.java:1571)
+Cause #0: java.lang.SecurityException | msg=Caller isn't signed with recognized keys!
+  Suppressed: com.google.android.apps.gsa.shared.util.c.a.cg | msg=Unchecked exception happened while running task: ae[AssistantEligibilityWriter#log]
+java.lang.SecurityException: Caller isn't signed with recognized keys!
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at com.google.android.a.a.gU(PG:3)
+	at com.google.android.gms.auth.g.a(PG:7)
+	at com.google.android.gms.auth.m.f(PG:11)
+	at com.google.android.gms.auth.f.c(PG:13)
+	at com.google.android.gms.auth.n.c(PG:1)
+	at com.google.apps.tiktok.account.data.a.m.a(PG:5)
+	at com.google.apps.tiktok.tracing.ek.a(PG:2)
+	at com.google.common.util.concurrent.dz.a(PG:1)
+	at com.google.common.util.concurrent.cw.run(PG:4)
+	at com.google.common.util.concurrent.eb.run(PG:1)
+	at com.google.android.libraries.i.af.run(PG:1)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at com.google.android.libraries.i.j.run(PG:2)
+	at com.google.android.libraries.i.q.run(PG:4)
+	at java.lang.Thread.run(Thread.java:1571)
+	Suppressed: com.google.android.apps.gsa.shared.util.c.a.cg: Unchecked exception happened while running task: ae[AssistantEligibilityWriter#log]
+		at com.google.android.apps.gsa.shared.util.c.a.ch.run(PG:6)
+		at com.google.android.libraries.i.af.run(PG:1)
+		at com.google.android.libraries.i.an.run(PG:23)
+		at com.google.android.libraries.i.l.run(PG:2)
+		at com.google.android.libraries.i.q.run(PG:4)
+		at java.lang.Thread.run(Thread.java:1571)
+----------------------------------------
+
+#29 | 2026-11-30 12:57:35.608 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | SystemBinderHook
+[Diagnostics] thread=BG Thread #0(5817) heap=33/512MB activeThreads=38
+Suppressed expected JobScheduler isolation jobscheduler.schedule IllegalArgumentException: Tried to schedule job for non-existent component: ComponentInfo{com.aistudio.clonespace.vbxkrm/com.google.android.apps.gsa.tasks.BackgroundTasksJobService}
+----------------------------------------
+
+#30 | 2026-11-30 12:57:35.570 | WARN | HOOK_AUDIT | :p5 | com.google.android.googlequicksearchbox (:p5) | HOOK_WARN (x2)
+[Diagnostics] thread=BG Thread #1(5818) heap=32/512MB activeThreads=38
+[Window] 2026-11-30 12:57:35.570 -> 2026-11-30 12:57:35.585
+Hook warning [SystemBinderHook] method=power.acquireWakeLock caller=android.os.PowerManager$WakeLock.acquireLocked(PowerManager.java:2752)
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+	at com.example.clonespace.engine.hook.SystemServiceBinderHook$GenericSystemBinderHandler.invoke(SystemServiceBinderHook.java:391)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy24.acquireWakeLock(Unknown Source)
+	at android.os.PowerManager$WakeLock.acquireLocked(PowerManager.java:2752)
+	at android.os.PowerManager$WakeLock.acquire(PowerManager.java:2718)
+	at androidx.work.impl.background.systemalarm.m.c(PG:3)
+	at androidx.work.impl.background.systemalarm.m.d(PG:18)
+	at androidx.work.impl.background.systemalarm.SystemAlarmService.onStartCommand(PG:5)
+	at com.example.clonespace.stub.StubService.onStartCommand(StubService.java:83)
+	at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:4799)
+	at android.app.ActivityThread.access$2100(ActivityThread.java:271)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2172)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#31 | 2026-11-30 12:57:35.567 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | SystemBinderHook (x2)
+[Diagnostics] thread=BG Thread #1(5818) heap=32/512MB activeThreads=38
+[Window] 2026-11-30 12:57:35.567 -> 2026-11-30 12:57:35.584
+Hook interception fallback on power.acquireWakeLock: NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+----------------------------------------
+
+#32 | 2026-11-30 12:57:35.508 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | ActivityManagerHook
+[Diagnostics] thread=Blocking Thread #2(5805) heap=30/512MB activeThreads=37
+Isolated IContentProvider SecurityException on call: GoogleCertificatesRslt: not allowed: pkg=com.aistudio.clonespace.vbxkrm, sha256=[c8a3964658cf8ba08c8f8db267bc027e2703e4c76ec1d09557db97f647522631], atk=false, ver=264531029.true (go/gsrlt)
+----------------------------------------
+
+#33 | 2026-11-30 12:57:35.297 | WARN | CONTENT_AUDIT | :p5 | com.google.android.googlequicksearchbox (:p5) | CONTENT_SERVICE_ISOLATED
+[Diagnostics] caller=android.content.ContentResolver.registerContentObserver(ContentResolver.java:2675)
+[Target] IContentService.registerContentObserver
+[Caller] android.content.ContentResolver.registerContentObserver(ContentResolver.java:2675)
+SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+Cause #0: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1435}
+java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1336)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ContentServiceHook$ContentServiceInvocationHandler.invoke(ContentServiceHook.java:167)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy8.registerContentObserver(Unknown Source)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2675)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2663)
+	at com.google.android.k.e.h(PG:3)
+	at com.google.android.k.e.c(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:17)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:1002)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+#34 | 2026-11-30 12:57:35.295 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | ContentServiceHook
+[Diagnostics] thread=main(2) heap=26/512MB activeThreads=25
+Isolated IContentService SecurityException on registerContentObserver: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+----------------------------------------
+
+#35 | 2026-11-30 12:57:35.288 | WARN | CONTENT_PROVIDER | :p5 | com.google.android.googlequicksearchbox (:p5) | PROVIDER_ISOLATED
+[Diagnostics] caller=android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+[Target] IActivityManager.getContentProvider auth=com.google.android.gsf.gservices
+[Caller] android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+Cause #0: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1435}
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:241)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+
+java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityManager$Stub$Proxy.getContentProvider(IActivityManager.java:6097)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:549)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy2.getContentProvider(Unknown Source)
+	at android.app.ActivityThread.acquireProvider(ActivityThread.java:7415)
+	at android.app.ContextImpl$ApplicationContentResolver.acquireUnstableProvider(ContextImpl.java:3363)
+	at android.content.ContentResolver.acquireUnstableProvider(ContentResolver.java:2529)
+	at android.content.ContentResolver.query(ContentResolver.java:1205)
+	at android.content.ContentResolver.query(ContentResolver.java:1152)
+	at android.content.ContentResolver.query(ContentResolver.java:1108)
+	at com.google.android.k.e.d(PG:1)
+	at com.google.android.apps.gsa.search.core.google.ag.b(PG:4)
+	at com.google.android.apps.gsa.search.core.ai.e(PG:28)
+	at com.google.android.apps.gsa.search.core.i.ac.f(PG:4)
+	at com.google.android.apps.gsa.search.core.i.ac.a(PG:1)
+	at com.google.android.apps.gsa.search.core.i.ae.a(PG:2)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.a(PG:6457)
+	at com.google.android.apps.gsa.binaries.velvet.app.any.b(PG:15)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.c(PG:1698)
+	at com.google.android.apps.gsa.binaries.velvet.app.aoc.b(PG:6)
+	at dagger.a.e.b(PG:1)
+	at com.google.android.googlequicksearchbox.f.g(PG:24)
+	at com.google.android.googlequicksearchbox.f.f(PG:1)
+	at com.google.android.googlequicksearchbox.SearchActivity.onCreate(PG:207)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:1002)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.am.ContentProviderHelper.checkAssociationAndPermissionLocked(ContentProviderHelper.java:645)
+	at com.android.server.am.ContentProviderHelper.getContentProviderImpl(ContentProviderHelper.java:241)
+	at com.android.server.am.ContentProviderHelper.getContentProvider(ContentProviderHelper.java:125)
+	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:6290)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2553)
+----------------------------------------
+
+#36 | 2026-11-30 12:57:35.287 | WARN | RUNTIME | :p5 | com.google.android.googlequicksearchbox (:p5) | ActivityManagerHook
+[Diagnostics] thread=main(2) heap=26/512MB activeThreads=25
+Isolated external ContentProvider SecurityException auth=com.google.android.gsf.gservices: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{16b1e5b 15221:com.aistudio.clonespace.vbxkrm:p5/u0a1435} (pid=15221, uid=11435) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+----------------------------------------
+
+#37 | 2026-11-30 12:57:34.252 | AUDIT | SECURITY_GUARD | :p5 | com.google.android.googlequicksearchbox (:p5) | CRASH_HANDLER_REHOOKED
+[Diagnostics] thread=CloneSpace-SecWatch(5794) heap=16/512MB activeThreads=10
+Clone SDK replaced default UncaughtExceptionHandler (com.google.android.apps.gsa.velvet.a.c); CloneSpace SecurityGuard re-wrapped it.
+----------------------------------------
+

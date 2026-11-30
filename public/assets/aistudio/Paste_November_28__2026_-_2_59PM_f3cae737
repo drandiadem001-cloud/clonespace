@@ -1,0 +1,1092 @@
+CloneSpace Error Report
+Host: 1.0 (1)
+API: 31 (Android 12)
+Device: Xiaomi Redmi Note 9S
+ABIs: [arm64-v8a, armeabi-v7a, armeabi]
+ROM Fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+========================================
+
+2026-11-28 14:59:21.101 | :p5 | com.android.vending (:p5) | APP_INIT
+APP_INIT SecurityException: Permission Denial: opening provider com.google.android.gsf.g
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+Cause #1: java.lang.RuntimeException | msg=Failed to execute tasks before Dagger
+Cause #2: java.util.concurrent.ExecutionException | msg=java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{7a536b5 26096:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26096, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1424}
+Cause #3: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{7a536b5 26096:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26096, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1424}
+Cause #4: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:357)
+	at android.content.IContentService$Stub.onTransact(IContentService.java:515)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.RuntimeException: Failed to execute tasks before Dagger
+	at rvb.k(PG:715)
+	at rvb.onCreate(PG:22)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	... 11 more
+Caused by: java.util.concurrent.ExecutionException: java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{7a536b5 26096:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26096, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at bvac.h(PG:21)
+	at bvaj.s(PG:24)
+	at bvac.get(PG:1)
+	at bvbt.get(PG:3)
+	at a.E(PG:2)
+	at rvb.k(PG:557)
+	... 15 more
+Caused by: java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{7a536b5 26096:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26096, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1336)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2675)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2663)
+	at bnlo.k(PG:40)
+	at bnlo.i(PG:25)
+	at bnlh.c(PG:6)
+	at bshd.<init>(PG:8)
+	at uft.a(PG:18)
+	at rtl.n(PG:128)
+	at rtj.run(PG:221)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at bvdd.a(PG:3)
+	at bvcj.run(PG:18)
+	at bvde.run(PG:5)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at xkl.run(PG:522)
+	at java.lang.Thread.run(Thread.java:1571)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:357)
+	at android.content.IContentService$Stub.onTransact(IContentService.java:515)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+----------------------------------------
+
+2026-11-28 14:59:15.342 | main | com.android.vending (:p5) | EARLY_EXIT
+APP_INIT SecurityException: Permission Denial: opening provider com.google.android.gsf.g
+----------------------------------------
+
+2026-11-28 14:59:13.268 | :p5 | com.android.vending (:p5) | APP_INIT
+APP_INIT SecurityException: Permission Denial: opening provider com.google.android.gsf.g
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+Cause #1: java.lang.RuntimeException | msg=Failed to execute tasks before Dagger
+Cause #2: java.util.concurrent.ExecutionException | msg=java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{1f052e0 26028:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26028, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1424}
+Cause #3: java.lang.SecurityException | msg=Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{1f052e0 26028:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26028, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES | failingPath=/u0a1424}
+Cause #4: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:357)
+	at android.content.IContentService$Stub.onTransact(IContentService.java:515)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.RuntimeException: Failed to execute tasks before Dagger
+	at rvb.k(PG:715)
+	at rvb.onCreate(PG:22)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	... 11 more
+Caused by: java.util.concurrent.ExecutionException: java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{1f052e0 26028:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26028, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at bvac.h(PG:21)
+	at bvaj.s(PG:24)
+	at bvac.get(PG:1)
+	at bvbt.get(PG:3)
+	at a.E(PG:2)
+	at rvb.k(PG:557)
+	... 15 more
+Caused by: java.lang.SecurityException: Permission Denial: opening provider com.google.android.gsf.gservices.GservicesProvider from ProcessRecord{1f052e0 26028:com.aistudio.clonespace.vbxkrm:p5/u0a1424} (pid=26028, uid=11424) requires com.google.android.providers.gsf.permission.READ_GSERVICES or com.google.android.providers.gsf.permission.WRITE_GSERVICES
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1336)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2675)
+	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2663)
+	at bnlo.k(PG:40)
+	at bnlo.i(PG:25)
+	at bnlh.c(PG:6)
+	at bshd.<init>(PG:8)
+	at uft.a(PG:18)
+	at rtl.n(PG:128)
+	at rtj.run(PG:221)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at bvdd.a(PG:3)
+	at bvcj.run(PG:18)
+	at bvde.run(PG:5)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at xkl.run(PG:522)
+	at java.lang.Thread.run(Thread.java:1571)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:357)
+	at android.content.IContentService$Stub.onTransact(IContentService.java:515)
+	at android.os.Binder.execTransactInternal(Binder.java:1182)
+	at android.os.Binder.execTransact(Binder.java:1146)
+----------------------------------------
+
+2026-11-28 11:21:24.178 | main | com.google.android.documentsui (:p3) | EARLY_EXIT
+APP_INIT InflateException: Binary XML file line #36 in com.google.android.documentsui:l
+----------------------------------------
+
+2026-11-28 11:21:22.560 | :p3 | com.google.android.documentsui (:p3) | APP_INIT
+APP_INIT InflateException: Binary XML file line #36 in com.google.android.documentsui:l
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.android.documentsui.DocumentsApplication
+Cause #1: android.view.InflateException | msg=Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView | failingPath=/drag_shadow_layout
+Cause #2: android.view.InflateException | msg=Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView | failingPath=/drag_shadow_layout
+Cause #3: java.lang.reflect.InvocationTargetException | msg=<null>
+Cause #4: java.lang.UnsupportedOperationException | msg=Failed to resolve attribute at index 3: TypedValue{t=0x2/d=0x1010036 a=1} | failingPath=/d=0x1010036
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.android.documentsui.DocumentsApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.view.InflateException: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView
+Caused by: android.view.InflateException: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.newInstance0(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:341)
+	at android.view.LayoutInflater.createView(LayoutInflater.java:881)
+	at android.view.LayoutInflater.createView(LayoutInflater.java:803)
+	at com.android.internal.policy.PhoneLayoutInflater.onCreateView(PhoneLayoutInflater.java:58)
+	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:957)
+	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:977)
+	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1031)
+	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:988)
+	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1150)
+	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1111)
+	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1153)
+	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1111)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:709)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:547)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:69)
+	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:357)
+	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:267)
+	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:278)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 3: TypedValue{t=0x2/d=0x1010036 a=1}
+	at android.content.res.TypedArray.getColorStateList(TypedArray.java:601)
+	at android.widget.TextView.readTextAppearance(TextView.java:4066)
+	at android.widget.TextView.<init>(TextView.java:1088)
+	at android.widget.TextView.<init>(TextView.java:1026)
+	at android.widget.TextView.<init>(TextView.java:1022)
+	... 35 more
+----------------------------------------
+
+2026-11-28 11:21:20.703 | :p3 | com.google.android.documentsui (:p3) | APP_INIT
+[STANDARD profile failure before COMPAT retry]
+APP_INIT InflateException: Binary XML file line #36 in com.google.android.documentsui:l
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.android.documentsui.DocumentsApplication
+Cause #1: android.view.InflateException | msg=Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView | failingPath=/drag_shadow_layout
+Cause #2: android.view.InflateException | msg=Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView | failingPath=/drag_shadow_layout
+Cause #3: java.lang.reflect.InvocationTargetException | msg=<null>
+Cause #4: java.lang.UnsupportedOperationException | msg=Failed to resolve attribute at index 3: TypedValue{t=0x2/d=0x1010036 a=1} | failingPath=/d=0x1010036
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.android.documentsui.DocumentsApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.view.InflateException: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView
+Caused by: android.view.InflateException: Binary XML file line #36 in com.google.android.documentsui:layout/drag_shadow_layout: Error inflating class android.widget.TextView
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.newInstance0(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:341)
+	at android.view.LayoutInflater.createView(LayoutInflater.java:881)
+	at android.view.LayoutInflater.createView(LayoutInflater.java:803)
+	at com.android.internal.policy.PhoneLayoutInflater.onCreateView(PhoneLayoutInflater.java:58)
+	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:957)
+	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:977)
+	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1031)
+	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:988)
+	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1150)
+	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1111)
+	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1153)
+	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1111)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:709)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:547)
+	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:69)
+	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:357)
+	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:267)
+	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:278)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 3: TypedValue{t=0x2/d=0x1010036 a=1}
+	at android.content.res.TypedArray.getColorStateList(TypedArray.java:601)
+	at android.widget.TextView.readTextAppearance(TextView.java:4066)
+	at android.widget.TextView.<init>(TextView.java:1088)
+	at android.widget.TextView.<init>(TextView.java:1026)
+	at android.widget.TextView.<init>(TextView.java:1022)
+	... 35 more
+----------------------------------------
+
+2026-11-28 11:21:20.241 | :p3 | com.google.android.documentsui (:p3) | PROVIDER_INIT
+[VirtualAppRuntime.initStartupProviders] Provider init failed name=com.android.documentsui.archives.ArchivesProvider auth=com.android.documentsui.archives
+Cause #0: java.lang.SecurityException | msg=Provider must be exported
+java.lang.SecurityException: Provider must be exported
+	at android.provider.DocumentsProvider.attachInfo(DocumentsProvider.java:170)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$initStartupProviders$1$com-example-clonespace-engine-VirtualAppRuntime(VirtualAppRuntime.java:360)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda2.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.initStartupProviders(VirtualAppRuntime.java:374)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:243)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 11:20:43.750 | main | com.android.vending (:p5) | EARLY_EXIT
+APP_INIT SecurityException: Permission Denial: getHistoricalProcessExitReasons from pid=
+----------------------------------------
+
+2026-11-28 11:20:20.638 | :p5 | com.android.vending (:p5) | APP_INIT
+APP_INIT SecurityException: Permission Denial: getHistoricalProcessExitReasons from pid=
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+Cause #1: java.lang.SecurityException | msg=Permission Denial: getHistoricalProcessExitReasons from pid=32333, uid=11424 requires android.permission.DUMP
+Cause #2: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.am.ActivityManagerService.enforceCallingPermission(ActivityManagerService.java:5723)
+	at com.android.server.am.ActivityManagerService.enforceDumpPermissionForPackage(ActivityManagerService.java:8871)
+	at com.android.server.am.ActivityManagerService.getHistoricalProcessExitReasons(ActivityManagerService.java:8824)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5135)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2559)
+
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.SecurityException: Permission Denial: getHistoricalProcessExitReasons from pid=32333, uid=11424 requires android.permission.DUMP
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityManager$Stub$Proxy.getHistoricalProcessExitReasons(IActivityManager.java:11024)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy2.getHistoricalProcessExitReasons(Unknown Source)
+	at android.app.ActivityManager.getHistoricalProcessExitReasons(ActivityManager.java:3421)
+	at rxw.<init>(PG:12)
+	at umr.c(PG:15)
+	at rvb.k(PG:405)
+	at rvb.onCreate(PG:22)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	... 11 more
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.am.ActivityManagerService.enforceCallingPermission(ActivityManagerService.java:5723)
+	at com.android.server.am.ActivityManagerService.enforceDumpPermissionForPackage(ActivityManagerService.java:8871)
+	at com.android.server.am.ActivityManagerService.getHistoricalProcessExitReasons(ActivityManagerService.java:8824)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5135)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2559)
+----------------------------------------
+
+2026-11-28 11:20:19.243 | :p5 | com.android.vending (:p5) | APP_INIT
+[STANDARD profile failure before COMPAT retry]
+APP_INIT SecurityException: Permission Denial: getHistoricalProcessExitReasons from pid=
+Cause #0: com.example.clonespace.engine.VirtualAppRuntime$AppInitException | msg=Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+Cause #1: java.lang.SecurityException | msg=Permission Denial: getHistoricalProcessExitReasons from pid=32272, uid=11424 requires android.permission.DUMP
+Cause #2: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.am.ActivityManagerService.enforceCallingPermission(ActivityManagerService.java:5723)
+	at com.android.server.am.ActivityManagerService.enforceDumpPermissionForPackage(ActivityManagerService.java:8871)
+	at com.android.server.am.ActivityManagerService.getHistoricalProcessExitReasons(ActivityManagerService.java:8824)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5135)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2559)
+
+com.example.clonespace.engine.VirtualAppRuntime$AppInitException: Failed Application.onCreate com.google.android.finsky.application.classic.ClassicApplication
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:515)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:256)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: java.lang.SecurityException: Permission Denial: getHistoricalProcessExitReasons from pid=32272, uid=11424 requires android.permission.DUMP
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityManager$Stub$Proxy.getHistoricalProcessExitReasons(IActivityManager.java:11024)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy2.getHistoricalProcessExitReasons(Unknown Source)
+	at android.app.ActivityManager.getHistoricalProcessExitReasons(ActivityManager.java:3421)
+	at rxw.<init>(PG:12)
+	at umr.c(PG:15)
+	at rvb.k(PG:405)
+	at rvb.onCreate(PG:22)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$dispatchApplicationOnCreate$3(VirtualAppRuntime.java:498)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.dispatchApplicationOnCreate(VirtualAppRuntime.java:504)
+	... 11 more
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.am.ActivityManagerService.enforceCallingPermission(ActivityManagerService.java:5723)
+	at com.android.server.am.ActivityManagerService.enforceDumpPermissionForPackage(ActivityManagerService.java:8871)
+	at com.android.server.am.ActivityManagerService.getHistoricalProcessExitReasons(ActivityManagerService.java:8824)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5135)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2559)
+----------------------------------------
+
+2026-11-28 11:20:19.143 | :p5 | com.android.vending (:p5) | PROVIDER_INIT
+[VirtualAppRuntime.initStartupProviders] Provider init failed name=com.google.android.finsky.fileprovider.FinskyFileProvider auth=com.google.android.finsky.FileProvider
+Cause #0: java.lang.SecurityException | msg=Provider must grant uri permissions
+java.lang.SecurityException: Provider must grant uri permissions
+	at lqe.attachInfo(PG:73)
+	at com.example.clonespace.engine.VirtualAppRuntime.lambda$initStartupProviders$1$com-example-clonespace-engine-VirtualAppRuntime(VirtualAppRuntime.java:360)
+	at com.example.clonespace.engine.VirtualAppRuntime$$ExternalSyntheticLambda2.call(D8$$SyntheticClass:0)
+	at com.example.clonespace.engine.VirtualAppRuntime.initStartupProviders(VirtualAppRuntime.java:374)
+	at com.example.clonespace.engine.VirtualAppRuntime.ensureLoaded(VirtualAppRuntime.java:243)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.unwrapAndPrepareRuntime(ActivityThreadHook.java:401)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleClientTransaction(ActivityThreadHook.java:325)
+	at com.example.clonespace.engine.hook.ActivityThreadHook$HCallback.handleMessage(ActivityThreadHook.java:188)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 11:00:44.324 | main | com.brave.browser_beta (:p8) | EARLY_EXIT
+NPE NullPointerException: Attempt to invoke virtual method 'android.content.IntentSend
+----------------------------------------
+
+2026-11-28 11:00:40.264 | :p8 | com.brave.browser_beta (:p8) | NPE
+NPE NullPointerException: Attempt to invoke virtual method 'android.content.IntentSend
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.IntentSender android.app.PendingIntent.getIntentSender()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.IntentSender android.app.PendingIntent.getIntentSender()' on a null object reference
+	at com.android.billingclient.api.ProxyBillingActivity.onCreate(chromium-ChromePublic.aab-beta-430105504:433)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 11:00:39.447 | :p8 | com.brave.browser_beta (:p8) | NPE
+[STANDARD profile failure before COMPAT retry]
+NPE NullPointerException: Attempt to invoke virtual method 'android.content.IntentSend
+Cause #0: java.lang.NullPointerException | msg=Attempt to invoke virtual method 'android.content.IntentSender android.app.PendingIntent.getIntentSender()' on a null object reference
+java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.IntentSender android.app.PendingIntent.getIntentSender()' on a null object reference
+	at com.android.billingclient.api.ProxyBillingActivity.onCreate(chromium-ChromePublic.aab-beta-430105504:433)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 11:00:18.346 | main | com.idragoncheats.studiopro (:p1) | EARLY_EXIT
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+----------------------------------------
+
+2026-11-28 11:00:08.267 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 11:00:05.824 | main | com.idragoncheats.studiopro (:p1) | EARLY_EXIT
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+----------------------------------------
+
+2026-11-28 11:00:05.797 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 11:00:04.055 | main | com.idragoncheats.studiopro (:p1) | EARLY_EXIT
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+----------------------------------------
+
+2026-11-28 11:00:01.713 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 10:59:39.122 | main | com.idragoncheats.studiopro (:p1) | EARLY_EXIT
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+----------------------------------------
+
+2026-11-28 10:59:36.390 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 10:59:29.959 | main | com.idragoncheats.studiopro (:p1) | EARLY_EXIT
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+----------------------------------------
+
+2026-11-28 10:59:23.879 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{1eca4bb 24395:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24395, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 10:59:22.108 | :p1 | com.idragoncheats.studiopro (:p1) | SECURITY
+[STANDARD profile failure before COMPAT retry]
+SECURITY SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.
+Cause #0: java.lang.SecurityException | msg=Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{a9b7ca3 24328:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24328, uid=11424) not exported from uid 11417 | failingPath=/com.miao.aidex.AidexMainActivity
+Cause #1: android.os.RemoteException | msg=Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.idragoncheats.studiopro/com.miao.aidex.AidexMainActivity (has extras) } from ProcessRecord{a9b7ca3 24328:com.aistudio.clonespace.vbxkrm:p1/u0a1424} (pid=24328, uid=11424) not exported from uid 11417
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.app.IActivityTaskManager$Stub$Proxy.startActivity(IActivityTaskManager.java:2721)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.ProxyInvocationUtils.invokeTarget(ProxyInvocationUtils.java:20)
+	at com.example.clonespace.engine.hook.ActivityManagerHook$AmInvocationHandler.invoke(ActivityManagerHook.java:313)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1009)
+	at $Proxy3.startActivity(Unknown Source)
+	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1745)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.invokeBaseExecStartActivity(VirtualInstrumentation.java:331)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.execStartActivity(VirtualInstrumentation.java:277)
+	at android.app.Activity.startActivityForResult(Activity.java:5482)
+	at android.app.Activity.startActivityForResult(Activity.java:5440)
+	at android.app.Activity.startActivity(Activity.java:5826)
+	at android.app.Activity.startActivity(Activity.java:5779)
+	at com.miao.aidex.application.activity.NoDisplayActivity.onCreate(NoDisplayActivity.java:17)
+	at android.app.Activity.performCreate(Activity.java:8163)
+	at android.app.Activity.performCreate(Activity.java:8130)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1330)
+	at com.example.clonespace.engine.hook.VirtualInstrumentation.callActivityOnCreate(VirtualInstrumentation.java:547)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3744)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3938)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2291)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1141)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1067)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:729)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1308)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1280)
+----------------------------------------
+
+2026-11-28 10:36:38.793 | :p4 | com.dts.freefireth (:p4) | CLONE_CRASH
+FATAL UNCAUGHT EXCEPTION thread=main | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p4 CLONE=com.dts.freefireth MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 10:36:18.164 | :p4 | com.dts.freefireth (:p4) | CLONE_CRASH
+FATAL UNCAUGHT EXCEPTION thread=main | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p4 CLONE=com.dts.freefireth MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
+2026-11-28 10:36:09.095 | main | com.dts.freefireth (:p4) | EARLY_EXIT
+[STANDARD profile failure before COMPAT retry]
+CLONE_CRASH Error: FATAL EXCEPTION [main] Unity version     : 2018.4.12f1 Devic
+----------------------------------------
+
+2026-11-28 10:36:08.973 | :p4 | com.dts.freefireth (:p4) | CLONE_CRASH
+[STANDARD profile failure before COMPAT retry]
+FATAL UNCAUGHT EXCEPTION thread=main | API=31 MFR=Xiaomi MODEL=Redmi Note 9S ABIS=[arm64-v8a, armeabi-v7a, armeabi] PROC=com.aistudio.clonespace.vbxkrm:p4 CLONE=com.dts.freefireth MIUI=V140 FP=Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+Cause #0: java.lang.Error | msg=FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+ | failingPath=/curtana_global/curtana
+Cause #1: java.lang.SecurityException | msg=Unknown calling package name 'com.dts.freefireth'.
+java.lang.Error: FATAL EXCEPTION [main]
+Unity version     : 2018.4.12f1
+Device model      : Xiaomi Redmi Note 9S
+Device fingerprint: Redmi/curtana_global/curtana:12/SKQ1.211019.001/V14.0.3.0.SJWMIXM:user/release-keys
+CPU supported ABI : [arm64-v8a, armeabi-v7a, armeabi]
+Build Type        : Release
+Scripting Backend : IL2CPP
+Libs loaded from  : com.dts.freefireth_u0/lib
+Strip Engine Code : false
+
+Caused by: java.lang.SecurityException: Unknown calling package name 'com.dts.freefireth'.
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at m7.er.m(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):182)
+	at m7.eo.a(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):14)
+	at m7.eq.b(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.ei.c(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):7)
+	at m7.el.handleMessage(:com.google.android.gms.dynamite_measurementdynamite@264531029@26.45.31 (190400-0):287)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:210)
+	at android.os.Looper.loop(Looper.java:299)
+	at android.app.ActivityThread.main(ActivityThread.java:8319)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:556)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1038)
+----------------------------------------
+
